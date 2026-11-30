@@ -655,10 +655,11 @@
         <div class="cal-loading" id="cal-loading" aria-live="polite">Загружаем занятые даты…</div>
         <iframe id="cal-frame"
           data-src="https://calendar.yandex.ru/embed/week?private_token=423eabf47daee653959d4d7dbf0e43f0efa68133&amp;tz_id=Europe%2FMoscow"
+          data-src-mobile="https://calendar.yandex.ru/embed/month?private_token=423eabf47daee653959d4d7dbf0e43f0efa68133&amp;tz_id=Europe%2FMoscow"
           title="Календарь занятости лофта SOLDOUT"
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p class="cal-fallback">Если календарь не появился, <a href="https://calendar.yandex.ru/embed/week?private_token=423eabf47daee653959d4d7dbf0e43f0efa68133&amp;tz_id=Europe%2FMoscow" target="_blank" rel="noopener noreferrer">откройте его в отдельной вкладке</a>.</p>
+        <p class="cal-fallback">Если календарь не появился, <a id="cal-fallback-link" href="https://calendar.yandex.ru/embed/week?private_token=423eabf47daee653959d4d7dbf0e43f0efa68133&amp;tz_id=Europe%2FMoscow" target="_blank" rel="noopener noreferrer">откройте его в отдельной вкладке</a>.</p>
       </div>
     </div>
     <div class="md-f">

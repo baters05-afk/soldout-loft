@@ -152,14 +152,35 @@ lbEl.addEventListener('touchend', e => {
 const calEl = document.getElementById('cal');
 const calFrame = document.getElementById('cal-frame');
 const calEmbed = document.getElementById('cal-embed');
+const calFallbackLink = document.getElementById('cal-fallback-link');
+const calMobile = matchMedia('(max-width:640px)');
+
+function calViewUrl(){
+  return calMobile.matches && calFrame?.dataset.srcMobile
+    ? calFrame.dataset.srcMobile
+    : calFrame?.dataset.src;
+}
+
+function calSyncView(){
+  if (!calFrame) return;
+  const url = calViewUrl();
+  if (calFallbackLink && url) calFallbackLink.href = url;
+  if (calFrame.dataset.loaded === 'true' && url && calFrame.getAttribute('src') !== url){
+    calEmbed?.classList.remove('is-ready');
+    calFrame.src = url;
+  }
+}
 
 function calLoad(){
   if (!calFrame || calFrame.dataset.loaded === 'true') return;
   calFrame.dataset.loaded = 'true';
-  calFrame.src = calFrame.dataset.src;
+  calSyncView();
 }
 
 calFrame?.addEventListener('load', () => calEmbed?.classList.add('is-ready'));
+if (calMobile.addEventListener) calMobile.addEventListener('change', calSyncView);
+else calMobile.addListener(calSyncView);
+calSyncView();
 
 function calOpen(e){
   if (e) e.preventDefault();

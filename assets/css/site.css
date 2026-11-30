@@ -444,7 +444,9 @@ footer .wrap{position:relative;z-index:1}
   .md{padding:0;place-items:stretch}
   .md-w{border-radius:0;max-height:100vh;height:100%}
   .md-h{padding:18px 18px 14px}
-  .md-b{padding:12px 14px 16px}
+  .md-b{padding:12px 0 16px}
+  .cal-fr{border-right:0;border-left:0;border-radius:0}
+  .cal-fallback{padding:12px 18px}
   .cal-embed iframe{height:max(420px,56dvh)}
   .md-f{padding:13px 18px}
 }
