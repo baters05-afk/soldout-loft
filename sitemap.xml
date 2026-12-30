@@ -2,8 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://soloft.ru/</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soloft.ru/loft-na-den-rozhdeniya</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soloft.ru/loft-dlya-svadby</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soloft.ru/loft-dlya-korporativa</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soloft.ru/zal-dlya-konferencii</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soloft.ru/loft-dlya-semok</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>

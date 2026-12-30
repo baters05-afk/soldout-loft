@@ -48,6 +48,7 @@ $clean = static fn($v): string => trim(mb_substr((string)$v, 0, 500));
 $name    = $clean($data['name']    ?? '');
 $phone   = $clean($data['phone']   ?? '');
 $date    = $clean($data['date']    ?? '');
+$estimate = $clean($data['estimate'] ?? '');
 $campaign = $clean($data['campaign'] ?? '');
 $company = trim((string)($data['company'] ?? ''));
 $consent = ($data['consent'] ?? false) === true;
@@ -81,6 +82,7 @@ $html = '<html><body style="font-family:Arial,sans-serif;font-size:15px;color:#1
       . '<tr><td style="color:#666">Имя</td><td><b>' . $esc($name) . '</b></td></tr>'
       . '<tr><td style="color:#666">Телефон</td><td><b>' . $esc($phone) . '</b></td></tr>'
       . ($date !== '' ? '<tr><td style="color:#666">Дата и формат</td><td>' . $esc($date) . '</td></tr>' : '')
+      . ($estimate !== '' ? '<tr><td style="color:#666">Предварительная смета</td><td>' . $esc($estimate) . '</td></tr>' : '')
       . ($campaign !== '' ? '<tr><td style="color:#666">Рекламные метки</td><td>' . $esc($campaign) . '</td></tr>' : '')
       . '<tr><td style="color:#666">Согласие</td><td>Получено · версия ' . $esc($consentVersion) . '</td></tr>'
       . '<tr><td style="color:#666">Время согласия</td><td>' . $esc($consentedAt) . '</td></tr>'

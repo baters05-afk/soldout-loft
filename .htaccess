@@ -12,52 +12,27 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# ═════════════════════════════════════════════════════════════════
-#  ВНИМАНИЕ. Три строки ниже закомментированы намеренно.
-#
-#  Снимите решётки ТОЛЬКО ПОСЛЕ того, как выпустите сертификат
-#  и убедитесь, что https://soloft.ru открывается без ошибки.
-#
-#  Если включить раньше — посетители пойдут на https, которого
-#  ещё нет, и увидят предупреждение браузера вместо сайта.
-#
-#  Что делают: сводят все варианты написания к одному адресу
-#  https://soloft.ru — без www и всегда по шифрованному соединению.
-#  Без этого поисковики считают www и не-www разными сайтами
-#  и делят между ними вес страницы.
-# ═════════════════════════════════════════════════════════════════
+# Timeweb перенаправляет HTTP на HTTPS перед Apache. Явно задаём HTTPS
+# для постоянных редиректов, чтобы прокси не возвращал ссылки с http://.
+# Для локальной проверки и технических доменов оставляем текущий хост.
+RewriteCond %{HTTP_HOST} ^(www\.)?soloft\.ru(:[0-9]+)?$ [NC]
+RewriteRule ^ - [E=SOLOFT_ORIGIN:https://soloft.ru]
 
-# RewriteCond %{HTTP_HOST} ^www\.soloft\.ru$ [NC]
-# RewriteRule ^(.*)$ https://soloft.ru/$1 [R=301,L]
-#
-# RewriteCond %{HTTP_HOST} ^(www\.)?soloft\.ru$ [NC]
-# RewriteCond %{HTTPS} !=on
-# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-# RewriteRule ^(.*)$ https://soloft.ru/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html|/)?[\s?] [NC]
+RewriteRule ^index(?:\.html|/)?$ %{ENV:SOLOFT_ORIGIN}/ [R=301,L,NC]
 
+RewriteCond %{THE_REQUEST} \s/+[a-z0-9-]+\.html[\s?] [NC]
+RewriteRule ^([a-z0-9-]+)\.html$ %{ENV:SOLOFT_ORIGIN}/$1 [R=301,L,NC]
 
-# ── Чистые адреса страниц ──────────────────────────────────────────
-# Работают на любом домене, включая технический адрес Таймвеба,
-# поэтому проверять сайт до переключения DNS они не мешают.
-
-# /index.html → /
-RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)index\.html[\s?] [NC]
-RewriteRule ^ /%1 [R=301,L]
-
-# /privacy.html → /privacy — адрес без расширения считаем основным
-RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
-RewriteRule ^ /%1 [R=301,L]
-
-# /privacy/ → /privacy — убираем хвостовой слэш у страниц
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteRule ^([a-z0-9-]+)/$ %{ENV:SOLOFT_ORIGIN}/$1 [R=301,L,NC]
 
-# /privacy → privacy.html — подмена внутри сервера, адрес в строке
-# браузера не меняется. Это замена cleanUrls из vercel.json.
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{HTTP_HOST} ^www\.soloft\.ru(:[0-9]+)?$ [NC]
+RewriteRule ^ https://soloft.ru%{REQUEST_URI} [R=301,L,NE]
+
+# Статические страницы открываются по адресам без расширения.
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+)$ /$1.html [L]
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
 </IfModule>
 
 

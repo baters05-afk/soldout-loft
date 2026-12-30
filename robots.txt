@@ -1,11 +1,5 @@
 User-agent: *
 Allow: /
-
-# Юридические страницы доступны людям, но в поиске не нужны.
-# Закрыты оба варианта адреса: с расширением и без.
-Disallow: /privacy
-Disallow: /privacy.html
-Disallow: /agreement
-Disallow: /agreement.html
+Disallow: /api/
 
 Sitemap: https://soloft.ru/sitemap.xml

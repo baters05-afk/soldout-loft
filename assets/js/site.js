@@ -55,46 +55,159 @@ controls.querySelectorAll('button').forEach((button, i) => {
   });
 });
 
-/* Один сбор за аренду независимо от тарифа и количества часов. */
+/* Стоимость аренды. Цену по запросу никогда не считаем нулевой. */
 const rates = document.querySelector('.rates');
-const hours = document.querySelector('#hours');
-const [less, more] = document.querySelectorAll('.stepper button');
-const cleaning = Number(document.querySelector('#cleaning').dataset.cost);
-const rubles = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
-let estimate = '';
+const hours = document.getElementById('hours');
+const tables = document.getElementById('tables');
+const tech = document.getElementById('tech');
+const night = document.getElementById('night');
+const cleaning = Number(document.getElementById('cleaning').dataset.cost);
+const currency = new Intl.NumberFormat('ru-RU');
+const rubles = n => currency.format(n) + ' ₽';
+const requestSummary = document.getElementById('request-summary');
+const requestField = document.querySelector('#request input[name="date"]');
+const submitButton = document.querySelector('#request button[type="submit"]');
+const requestDrafts = new Map();
 let requestedService = '';
-const updateQuote = (change = 0, userAction = false) => {
+let estimate = '';
+let includeEstimate = false;
+
+function showRequest(service){
+  if (!requestField.isConnected) return;
+  requestDrafts.set(requestedService, requestField.value);
+  requestedService = service;
+  requestField.value = requestDrafts.get(service) || '';
+  const tour = service === 'Просмотр зала';
+  document.querySelector('#contact h2').textContent = service || 'Проверить дату';
+  document.getElementById('booking-note').hidden = Boolean(service);
+  document.getElementById('request-label').textContent = (tour ? 'Когда вам удобно приехать'
+    : service ? 'Дата, формат питания и число гостей' : 'Дата, формат и число гостей') + ' (необязательно)';
+  requestField.placeholder = tour ? 'Например, во вторник после 16:00'
+    : service ? '14 марта, фуршет на 35 гостей' : '14 марта, день рождения, 35 гостей';
+  if (!submitButton.disabled) submitButton.textContent = tour ? 'Договориться о просмотре'
+    : service ? 'Запросить меню' : 'Проверить дату и получить расчёт';
+  requestSummary.hidden = Boolean(service) || !includeEstimate;
+}
+
+function setStepper(output, value, min, max){
+  const count = Math.max(min, Math.min(value, max));
+  output.value = count;
+  output.previousElementSibling.disabled = count <= min;
+  output.nextElementSibling.disabled = count >= max;
+  return count;
+}
+
+function extraLine(id, label, count, cost){
+  const text = document.getElementById(id + '-label');
+  text.parentElement.hidden = !count;
+  text.textContent = label;
+  document.getElementById(id + '-cost').textContent = cost;
+}
+
+function updateQuote(resetHours = false, userAction = true){
   const rate = rates.querySelector(':checked');
-  const minimum = Number(rate.dataset.min);
-  const maximum = Number(rate.dataset.max);
-  const count = change ? Number(hours.value) + change : minimum;
-  const rent = count * Number(rate.value);
-  hours.value = count;
-  less.disabled = count <= minimum;
-  more.disabled = count >= maximum;
-  document.querySelector('#duration').textContent = 'Аренда за ' + count + ' ч';
-  document.querySelector('#rent').textContent = rubles(rent);
-  document.querySelector('#total').textContent = rubles(rent + cleaning);
-  if (userAction) {
-    estimate = rate.closest('label').querySelector('b').textContent + ', ' + count + ' ч, с клинингом ' + rubles(rent + cleaning);
-    trackGoal('price_calculated', {rate:rate.value, hours:count});
+  const weekday = rate.id === 'weekday-rate';
+  document.getElementById('night-option').hidden = !weekday;
+  if (!weekday) night.checked = false;
+  const min = Number(rate.dataset.min);
+  const duration = setStepper(hours, resetHours ? min : Number(hours.value), min,
+    night.checked ? 24 : Number(rate.dataset.max));
+  const tableCount = setStepper(tables, Number(tables.value), 0, Number(tables.dataset.max));
+  const technicalHours = setStepper(tech, Number(tech.value), 0, Infinity);
+  const custom = night.checked || rate.value === 'short';
+  const price = custom ? null : Number(rate.value);
+  const tableCost = tableCount * Number(tables.dataset.cost);
+  const extras = Array.from(document.querySelectorAll('.extras input:checked'), el => el.value);
+  const waiting = extras.length > 0 || custom;
+  const byRequest = 'По запросу';
+  const total = custom ? null : price * duration + cleaning + tableCost + technicalHours * price / 2;
+  const title = rate.closest('label').querySelector('b').textContent + (night.checked ? ' вне 10:00–23:00' : '');
+  const totalText = custom ? byRequest : (waiting ? 'от ' : '') + rubles(total);
+  const pending = document.getElementById('pending');
+
+  document.getElementById('duration').textContent = 'Аренда за ' + duration + ' ч';
+  document.getElementById('rent').textContent = custom ? byRequest : rubles(duration * price);
+  document.getElementById('tech-price').textContent = custom ? byRequest : rubles(price / 2) + '/ч';
+  extraLine('tables', 'Столы · ' + tableCount + ' шт.', tableCount, rubles(tableCost));
+  extraLine('tech', 'Тех. часы · ' + technicalHours + ' ч', technicalHours,
+    custom ? byRequest : rubles(technicalHours * price / 2));
+  document.getElementById('total').textContent = totalText;
+  document.getElementById('advance').textContent = waiting ? 'После расчёта' : rubles(total / 10);
+  pending.hidden = !extras.length;
+  pending.textContent = extras.length ? 'По запросу — ' + extras.join(', ').toLowerCase() + '.' : '';
+
+  const lines = [title + ', ' + duration + ' ч' + (custom ? '' : ' за ' + rubles(duration * price)), 'клининг ' + rubles(cleaning)];
+  if (tableCount) lines.push('столы ' + tableCount + ' шт. за ' + rubles(tableCost));
+  if (technicalHours) lines.push('монтаж и демонтаж ' + technicalHours + ' ч' + (custom ? '' : ' за ' + rubles(technicalHours * price / 2)));
+  lines.push(custom ? 'цена по запросу' : 'сумма ' + totalText);
+  if (!waiting) lines.push('предоплата ' + rubles(total / 10));
+  estimate = lines.join(' · ') + (extras.length ? '. ' + pending.textContent : '');
+  const noun = tableCount === 1 ? 'стол' : tableCount < 5 ? 'стола' : 'столов';
+  requestSummary.querySelector('p').textContent = title + ', ' + duration + ' ч' +
+    (tableCount ? ', ' + tableCount + ' ' + noun : '') +
+    (technicalHours ? ', монтаж и демонтаж ' + technicalHours + ' ч' : '') + '. ' +
+    (custom ? 'Стоимость по запросу.' : 'Итого ' + totalText + ' с клинингом.') +
+    (extras.length ? ' ' + pending.textContent : '');
+  if (userAction){
+    includeEstimate = true;
+    showRequest('');
+    window.trackGoal?.('price_calculated', {rate:night.checked ? 'night' : rate.value, hours:duration});
   }
-};
-updateQuote();
-document.querySelector('#hours-row').hidden = false;
+}
+
+updateQuote(true, false);
+document.getElementById('options').hidden = false;
 document.querySelector('.quote').hidden = false;
-rates.addEventListener('change', () => updateQuote(0, true));
-less.addEventListener('click', () => updateQuote(-1, true));
-more.addEventListener('click', () => updateQuote(1, true));
-document.querySelectorAll('a[href="#contact"]').forEach(link => {
-  link.addEventListener('click', () => {
-    requestedService = link.dataset.request || '';
-    const title = document.querySelector('#contact h2');
-    title.textContent = requestedService || 'Проверить дату';
-    const submit = document.querySelector('#request button[type="submit"]');
-    if (submit && !submit.disabled) submit.textContent = requestedService ? 'Отправить запрос' : 'Проверить дату и получить расчёт';
+rates.addEventListener('change', () => updateQuote(true));
+document.getElementById('options').addEventListener('change', () => updateQuote());
+document.querySelectorAll('.stepper button').forEach(button => {
+  button.addEventListener('click', () => {
+    const output = button.parentElement.querySelector('output');
+    output.value = Number(output.value) + (button === output.nextElementSibling ? 1 : -1);
+    updateQuote();
   });
 });
+document.querySelectorAll('a[href="#price"]:not(.short-link)').forEach(link => {
+  link.addEventListener('click', () => {
+    includeEstimate = true;
+    showRequest('');
+  });
+});
+document.querySelector('.short-link').addEventListener('click', () => {
+  rates.querySelector('[value="short"]').checked = true;
+  updateQuote(true);
+});
+document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.classList.contains('to-request')) includeEstimate = true;
+    showRequest(link.dataset.request || '');
+  });
+});
+
+/* Примеры со страниц мероприятий. При переходе цены считает тот же калькулятор. */
+function openExample(){
+  const examples = {
+    "birthday": ["8000", 7, 0, 0],
+    "wedding": ["8000", 6, 5, 0],
+    "party": ["8000", 6, 0, 1],
+    "conference": ["6000", 8, 0, 0],
+    "shoot": ["4000", 10, 0, 0],
+    "short": ["short", 2, 0, 0]
+  };
+  const key = location.hash.slice('#smeta-'.length);
+  if (!location.hash.startsWith('#smeta-') || !Object.prototype.hasOwnProperty.call(examples, key)) return;
+  const [rate, count, tableCount, setup] = examples[key];
+  rates.querySelector('[value="' + rate + '"]').checked = true;
+  night.checked = false;
+  hours.value = count;
+  tables.value = tableCount;
+  tech.value = setup;
+  document.querySelectorAll('.extras input').forEach(input => { input.checked = false; });
+  document.querySelector('.extras').open = setup > 0;
+  updateQuote();
+}
+openExample();
+addEventListener('hashchange', openExample);
 
 /* просмотр фото: клик по карточке галереи открывает снимок целиком */
 const lbEl = document.getElementById('lb');
@@ -116,7 +229,7 @@ function lbOpen(i){
   lbShow(i);
   lbEl.classList.add('open');
   document.body.style.overflow='hidden';
-  trackGoal('gallery_open', {image:i + 1});
+  window.trackGoal?.('gallery_open', {image:i + 1});
 }
 function lbClose(){ lbEl.classList.remove('open'); document.body.style.overflow=''; }
 function lbGo(d){ lbShow(lbI + d); }
@@ -156,46 +269,86 @@ const calEl = document.getElementById('cal');
 const calFrame = document.getElementById('cal-frame');
 const calEmbed = document.getElementById('cal-embed');
 const calFallbackLink = document.getElementById('cal-fallback-link');
-const calMobile = matchMedia('(max-width:640px)');
+const calWindow = calEmbed.querySelector('.cal-window');
+const calTools = calEl.querySelector('.cal-tools');
+const calPan = calEl.querySelector('.cal-pan');
+const calZoom = document.getElementById('cal-zoom');
+const calMonth = document.getElementById('cal-month');
+const minCalendarWidth = 640; // Минимальная ширина сетки Яндекса в пикселях.
+let calendarDate = '';
+let enlarged = false;
 
-function calViewUrl(){
-  return calMobile.matches && calFrame?.dataset.srcMobile
-    ? calFrame.dataset.srcMobile
-    : calFrame?.dataset.src;
-}
-
-function calSyncView(){
-  if (!calFrame) return;
-  const url = calViewUrl();
-  if (calFallbackLink && url) calFallbackLink.href = url;
-  if (calFrame.dataset.loaded === 'true' && url && calFrame.getAttribute('src') !== url){
-    calEmbed?.classList.remove('is-ready');
-    calFrame.src = url;
+function calendarMonths(){
+  const moscow = new Intl.DateTimeFormat('ru-RU', {
+    timeZone:'Europe/Moscow', year:'numeric', month:'numeric'
+  }).formatToParts(new Date());
+  const part = type => Number(moscow.find(item => item.type === type).value);
+  const monthName = new Intl.DateTimeFormat('ru-RU', {month:'long', timeZone:'UTC'});
+  calMonth.options.length = 1;
+  for (let i = 0; i < 24; i++){
+    const first = new Date(Date.UTC(part('year'), part('month') - 1 + i, 1));
+    const label = monthName.format(first) + ' ' + first.getUTCFullYear();
+    calMonth.add(new Option(label[0].toUpperCase() + label.slice(1), first.toISOString().slice(0,10)));
   }
 }
 
-function calLoad(){
-  if (!calFrame || calFrame.dataset.loaded === 'true') return;
-  calFrame.dataset.loaded = 'true';
-  calSyncView();
+function calSyncView(forceReload = false){
+  const width = calWindow.clientWidth;
+  if (!width || !calEl.classList.contains('open')) return;
+  const narrow = width < minCalendarWidth;
+  calTools.hidden = !narrow;
+  if (!narrow) enlarged = false;
+  const scale = narrow && !enlarged ? width / minCalendarWidth : 1;
+  calPan.hidden = !enlarged;
+  calWindow.classList.toggle('enlarged', enlarged);
+  calZoom.setAttribute('aria-pressed', String(enlarged));
+  calZoom.textContent = enlarged ? 'Уместить' : 'Увеличить';
+  // Размер рамки задаём до загрузки, чтобы сам виджет не обрезал столбцы.
+  calFrame.style.width = Math.max(width, minCalendarWidth) + 'px';
+  calFrame.style.height = Math.ceil(calWindow.clientHeight / scale) + 'px';
+  calFrame.style.transform = 'scale(' + scale + ')';
+  if (!enlarged) calWindow.scrollLeft = 0;
+
+  const url = new URL(width <= minCalendarWidth ? calFrame.dataset.srcMobile : calFrame.dataset.src);
+  if (calendarDate) url.searchParams.set('show_date', calendarDate);
+  calFallbackLink.href = url.href;
+  if (forceReload || calFrame.getAttribute('src') !== url.href){
+    calEmbed.classList.remove('is-ready');
+    calFrame.src = url.href;
+  }
 }
 
-calFrame?.addEventListener('load', () => calEmbed?.classList.add('is-ready'));
-if (calMobile.addEventListener) calMobile.addEventListener('change', calSyncView);
-else calMobile.addListener(calSyncView);
-calSyncView();
+calFrame.addEventListener('load', () => calEmbed.classList.add('is-ready'));
+if ('ResizeObserver' in window) new ResizeObserver(() => calSyncView()).observe(calWindow);
+else addEventListener('resize', () => calSyncView());
+calZoom.addEventListener('click', () => {
+  enlarged = !enlarged;
+  calSyncView();
+  if (enlarged) calWindow.scrollLeft = 0;
+});
+document.getElementById('cal-left').addEventListener('click', () => { calWindow.scrollLeft = 0; });
+document.getElementById('cal-right').addEventListener('click', () => { calWindow.scrollLeft = calWindow.scrollWidth; });
+calMonth.addEventListener('change', () => {
+  calendarDate = calMonth.value;
+  // Внутри виджета тоже есть стрелки. Повторный выбор месяца должен вернуть к нему.
+  calMonth.selectedIndex = 0;
+  enlarged = false;
+  calSyncView(true);
+});
 
 const keepCalFocus = trapFocus(calEl);
 let calTrigger;
 function calOpen(e){
   calTrigger = e?.currentTarget || document.activeElement;
   if (e) e.preventDefault();
-  calLoad();
   calEl.classList.add('open');
+  calendarMonths();
+  enlarged = false;
+  calSyncView();
   document.body.style.overflow = 'hidden';
   addEventListener('keydown', keepCalFocus);
   calEl.querySelector('.md-x').focus();
-  trackGoal('calendar_open');
+  window.trackGoal?.('calendar_open');
 }
 function calClose(){
   removeEventListener('keydown', keepCalFocus);
@@ -207,59 +360,6 @@ calEl.addEventListener('click', e => { if (e.target === calEl) calClose(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && calEl.classList.contains('open')) calClose(); });
 document.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', calOpen));
 
-/* cookie: выбор запоминается, баннер больше не показывается.
-   Аналитику и прочие необязательные скрипты подключайте внутри ckApply('all'). */
-const CK='soldout-cookie-v20260930';
-const CK_VERSION='2026-09-30';
-const METRIKA_ID = 108712577;
-let metrikaReady = false;
-
-function loadMetrika(){
-  if (!METRIKA_ID || metrikaReady) return;
-  metrikaReady = true;
-  window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
-  window.ym.l = Date.now();
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}`;
-  document.head.appendChild(s);
-  window.ym(METRIKA_ID, 'init', {
-    ssr:true,
-    webvisor:true,
-    clickmap:true,
-    ecommerce:'dataLayer',
-    referrer:document.referrer,
-    url:location.href,
-    trackLinks:true,
-    accurateTrackBounce:true
-  });
-}
-
-function trackGoal(name, params){
-  if (!METRIKA_ID || typeof window.ym !== 'function') return;
-  window.ym(METRIKA_ID, 'reachGoal', name, params || {});
-}
-
-function ckSet(v){
-  try{ localStorage.setItem(CK,JSON.stringify({value:v,version:CK_VERSION,chosenAt:new Date().toISOString()})); }catch(e){}
-  document.getElementById('ck').classList.remove('show');
-  ckApply(v);
-}
-function ckApply(v){
-  if (v === 'all') {
-    loadMetrika();
-  }
-}
-(function(){
-  let v=null;
-  try{
-    const saved=JSON.parse(localStorage.getItem(CK) || 'null');
-    if (saved?.version === CK_VERSION) v=saved.value;
-  }catch(e){}
-  if (v) { ckApply(v); return; }
-  document.getElementById('ck').classList.add('show');
-})();
-
 /* Карта Яндекса не получает данные до явного нажатия посетителя. */
 document.getElementById('map-load')?.addEventListener('click', () => {
   const map = document.getElementById('venue-map');
@@ -270,18 +370,7 @@ document.getElementById('map-load')?.addEventListener('click', () => {
   frame.allowFullscreen = true;
   frame.src = 'https://yandex.ru/map-widget/v1/?text=Москва%2C%20Малая%20Семёновская%205%20стр%2010&z=16';
   map.replaceChildren(frame);
-  trackGoal('map_open');
-});
-
-document.addEventListener('click', e => {
-  const link = e.target.closest('a,button');
-  if (!link) return;
-  const href = link.getAttribute('href') || '';
-  const explicit = link.dataset.goal;
-  if (explicit) trackGoal(explicit);
-  else if (href.startsWith('https://t.me/')) trackGoal('telegram_click');
-  else if (href.startsWith('tel:')) trackGoal('phone_click');
-  else if (href === '#price') trackGoal('price_click');
+  window.trackGoal?.('map_open');
 });
 
 /* ── окно реквизитов + удержание фокуса в модальных окнах ──────
@@ -326,7 +415,7 @@ function trapFocus(box){
 const LEAD_URL = 'api/lead.php';
 
 function campaignSource(){
-  if (!metrikaReady) return '';
+  if (!window.soldoutAnalyticsReady) return '';
   const params = new URLSearchParams(location.search);
   return ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
     .filter(key => params.get(key))
@@ -341,7 +430,7 @@ function campaignSource(){
   const tel  = form.querySelector('input[name="phone"]');
   const name = form.querySelector('input[name="name"]');
   const btn  = form.querySelector('button[type="submit"]');
-  form.addEventListener('input', () => trackGoal('lead_start'), {once:true});
+  form.addEventListener('input', () => window.trackGoal?.('lead_start'), {once:true});
   const ok   = form.querySelector('input[type="checkbox"]');
   const consent = form.querySelector('.cons');
   const consentErr = form.querySelector('.consent-error');
@@ -424,7 +513,8 @@ function campaignSource(){
         body: JSON.stringify({
           name:  name.value.trim(),
           phone: tel.value,
-          date: [requestedService, form.elements.date.value.trim(), estimate && !requestedService ? 'Пример расчёта: ' + estimate : ''].filter(Boolean).join(' / '),
+          date: [requestedService, form.elements.date.value.trim()].filter(Boolean).join(' / '),
+          estimate: requestSummary.hidden ? '' : estimate,
           campaign: campaignSource(),
           company: form.querySelector('input[name="company"]')?.value || '',
           consent: true,
@@ -438,13 +528,13 @@ function campaignSource(){
       const done = document.createElement('p');
       done.className = 'sent';
       done.setAttribute('role', 'status');
-      done.textContent = 'Запрос получен. Менеджер проверит дату и свяжется с вами.';
-      trackGoal('lead_success');
+      done.textContent = 'Запрос получен. Менеджер свяжется с вами, чтобы уточнить детали.';
+      window.trackGoal?.('lead_success');
       form.replaceChildren(done);
       done.tabIndex = -1;
       done.focus();
     } catch (err) {
-      trackGoal('lead_error');
+      window.trackGoal?.('lead_error');
       // заявка не должна теряться: показываем запасной путь связи
       let box = form.querySelector('.fail');
       if (!box) {
@@ -453,7 +543,7 @@ function campaignSource(){
         box.setAttribute('role', 'alert');
         btn.insertAdjacentElement('afterend', box);
       }
-      box.innerHTML = 'Не получилось отправить. Напишите на ' +
+      box.innerHTML = 'Не получилось отправить. Повторите попытку или напишите на ' +
         '<a href="mailto:soldout-loft@yandex.ru">soldout-loft@yandex.ru</a>, ' +
         'позвоните <a href="tel:+79853624558">+7 985 362-45-58</a> ' +
         'или в <a href="https://t.me/shipovegor" target="_blank" rel="noopener">Telegram</a>.';

@@ -1,0 +1,52 @@
+.occasion .logo img{width:auto}
+.occasion .crumbs{display:flex;gap:12px;margin:20px 0;color:var(--slate-d);font-size:.95rem}
+.crumbs a{padding:0}
+.occasion-intro,.occasion-detail,.example-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,88px);align-items:center
+}
+.occasion-intro{padding-bottom:clamp(40px,5vw,72px)}
+.occasion-intro .h1{font-size:clamp(2.5rem,4vw,4.25rem);text-wrap:balance;line-height:1.05}
+.occasion-intro picture,.occasion-detail picture{display:block;overflow:hidden;border-radius:var(--r);align-self:stretch;position:relative;min-height:clamp(420px,38vw,560px)}
+.occasion picture img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.occasion-text,.occasion-cost{margin-top:24px}
+.occasion-text,.occasion-detail p,.example-layout p,.occasion-visit p{max-width:58ch;color:#36414a;line-height:1.55}
+.occasion-cost{font-weight:500;font-size:1.2rem}
+.occasion-cost small{display:block;color:var(--slate-d);font-weight:400}
+.occasion .hero-act{align-items:center;margin-top:24px;gap:12px 16px}
+.occasion .hero-act .btn-o{border-color:var(--slate);color:var(--slate-d)}
+.occasion section{padding-block:clamp(48px,6vw,88px)}
+#example,.occasion-visit{background:white}
+.occasion .h2{font-size:clamp(1.9rem,3vw,3rem);text-wrap:balance}
+.occasion section p{margin-top:16px}
+.cost-lines>div{display:flex;justify-content:space-between;gap:12px;line-height:1.35;padding:12px 0;border-bottom:1px solid var(--ink-12)}
+.cost-lines dd{white-space:nowrap;font-weight:500}
+.cost-lines .sum{font-size:1.4rem;font-weight:500}
+.cost-lines>div:last-child{font-size:.95rem;color:var(--slate-d);border:0}
+.example-layout .btn{margin-top:16px}
+.occasion-detail h3{margin-top:24px;font-size:1.2rem}
+.occasion-detail p{margin-top:8px}
+.occasion-detail picture{align-self:start;aspect-ratio:1;min-height:0;width:100%}
+.inline-link{display:inline-flex;align-items:center;min-height:44px;color:var(--slate-d);text-decoration:underline;text-underline-offset:4px}
+.occasion-detail .inline-link{margin-top:16px}
+.occasion footer::before{opacity:.05}
+.occasion-contacts{border-top:1px solid var(--ink-12);display:flex;flex-wrap:wrap;gap:0 32px;padding-top:20px}
+.occasion-contacts a{padding-block:10px;color:var(--slate-d);min-height:44px}
+.occasion-contacts a:hover,.inline-link:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:860px){
+  .occasion-intro,.occasion-detail,.example-layout{grid-template-columns:100%;gap:24px}
+  .occasion-intro picture,.occasion-detail picture{grid-row:1;min-height:0;aspect-ratio:1.65}
+  .occasion .crumbs{margin:4px 0}
+  .occasion-intro .h1{font-size:clamp(2rem,7vw,3rem);text-wrap:pretty}
+  .occasion-text,.occasion-cost,.occasion .hero-act{margin-top:16px}
+  .occasion section{padding-block:40px}
+  .occasion .hero-act .btn{padding-inline:16px}
+}
+@media(max-width:480px){
+  .occasion .hero-act{gap:8px}
+  .occasion .hero-act a,.example-layout .btn{flex:auto;justify-content:center}
+  .example-layout .btn{width:100%}
+  .occasion-contacts{flex-direction:column}
+}
+@media(max-width:370px){
+  .occasion .hero-act .btn{padding-inline:12px;font-size:.9rem}
+}
