@@ -11,6 +11,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule (^|/)\.(git[^/]*|ftp-deploy-sync-state\.json)(/|$) - [F,L,NC]
 
 # Timeweb перенаправляет HTTP на HTTPS перед Apache. Явно задаём HTTPS
 # для постоянных редиректов, чтобы прокси не возвращал ссылки с http://.

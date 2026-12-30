@@ -13,6 +13,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare public site without Git metadata
+        run: |
+          mkdir -p public/api
+          cp -R assets .htaccess *.html *.png favicon.svg robots.txt sitemap.xml site.webmanifest public/
+          cp api/lead.php api/config.sample.php public/api/
 
       - name: Deploy to Timeweb via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
@@ -23,13 +31,6 @@ jobs:
           # Текущий FTP-пользователь Timeweb принимает вход только в обычном режиме.
           # После включения FTPS для этого пользователя здесь можно вернуть ftps.
           protocol: ftp
-          local-dir: ./
+          local-dir: ./public/
           # Пользователь cq746747_soldout уже ограничен этой папкой в Timeweb.
           server-dir: /
-          exclude: |
-            **/.git*
-            /.git*/
-            /node_modules/
-            .github/**
-            README.md
-            TIMEWEB.md
