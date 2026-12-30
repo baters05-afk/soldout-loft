@@ -48,6 +48,7 @@ $clean = static fn($v): string => trim(mb_substr((string)$v, 0, 500));
 $name    = $clean($data['name']    ?? '');
 $phone   = $clean($data['phone']   ?? '');
 $date    = $clean($data['date']    ?? '');
+$campaign = $clean($data['campaign'] ?? '');
 $company = trim((string)($data['company'] ?? ''));
 $consent = ($data['consent'] ?? false) === true;
 $consentVersion = $clean($data['consent_version'] ?? '');
@@ -57,8 +58,8 @@ $consentedAt = $clean($data['consented_at'] ?? '');
 if ($company !== '') out(200, ['ok' => true]);
 
 $digits = preg_replace('/\D/', '', $phone) ?? '';
-if ($name === '' || mb_strlen($digits) < 11 || !$consent || $consentVersion === '' || $consentedAt === '') {
-    out(400, ['ok' => false, 'error' => 'Проверьте имя и телефон']);
+if (mb_strlen($digits) < 11 || !$consent || $consentVersion === '' || $consentedAt === '') {
+    out(400, ['ok' => false, 'error' => 'Проверьте телефон и согласие на обработку данных']);
 }
 
 // Не чаще одной заявки в 20 секунд с адреса
@@ -73,13 +74,14 @@ if (is_file($lock) && (time() - filemtime($lock)) < 20) {
 date_default_timezone_set('Europe/Moscow');
 $esc = static fn($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
-$subject = 'Заявка с сайта: ' . $name;
+$subject = 'Заявка с сайта SOLDOUT' . ($name !== '' ? ': ' . $name : '');
 $html = '<html><body style="font-family:Arial,sans-serif;font-size:15px;color:#12161a">'
       . '<h2 style="margin:0 0 16px">Заявка с сайта SOLDOUT</h2>'
       . '<table cellpadding="6" style="border-collapse:collapse">'
       . '<tr><td style="color:#666">Имя</td><td><b>' . $esc($name) . '</b></td></tr>'
       . '<tr><td style="color:#666">Телефон</td><td><b>' . $esc($phone) . '</b></td></tr>'
       . ($date !== '' ? '<tr><td style="color:#666">Дата и формат</td><td>' . $esc($date) . '</td></tr>' : '')
+      . ($campaign !== '' ? '<tr><td style="color:#666">Рекламные метки</td><td>' . $esc($campaign) . '</td></tr>' : '')
       . '<tr><td style="color:#666">Согласие</td><td>Получено · версия ' . $esc($consentVersion) . '</td></tr>'
       . '<tr><td style="color:#666">Время согласия</td><td>' . $esc($consentedAt) . '</td></tr>'
       . '<tr><td style="color:#666">Получено</td><td>' . date('d.m.Y H:i') . ' МСК</td></tr>'

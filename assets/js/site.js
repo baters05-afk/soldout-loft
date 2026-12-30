@@ -1,13 +1,13 @@
 'use strict';
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /* плотная шапка после прокрутки + стрелка наверх */
 const hdr = document.getElementById('hdr');
 const toTop = document.getElementById('to-top');
+const booking = document.getElementById('price');
 const onScroll = () => {
   hdr.classList.toggle('stuck', scrollY > 30);
-  toTop?.classList.toggle('show', scrollY > 280);
+  const area = booking.getBoundingClientRect();
+  toTop?.classList.toggle('show', scrollY > 280 && (area.top >= innerHeight || area.bottom <= 0));
 };
 onScroll(); addEventListener('scroll', onScroll, {passive:true});
 
@@ -27,37 +27,8 @@ navToggle?.addEventListener('click', () => {
   navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   document.body.classList.toggle('nav-open', open);
 });
-siteNav?.addEventListener('click', e => { if (e.target.closest('a')) closeNav(); });
+document.querySelectorAll('header a').forEach(a => a.addEventListener('click', closeNav));
 addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
-
-/* появление блоков + счётчики */
-const revealed = new Set();
-function reveal(el, delay = 0){
-  if (revealed.has(el)) return;
-  revealed.add(el);
-  setTimeout(() => el.classList.add('in'), delay);
-  const num = el.querySelector('b[data-n]');
-  if (num && !num.dataset.done) { num.dataset.done = 1; setTimeout(() => countTo(num), delay); }
-}
-const io = new IntersectionObserver((es) => {
-  es.filter(e => e.isIntersecting).forEach((e, i) => {
-    reveal(e.target, Math.min(i, 5) * 70);
-    io.unobserve(e.target);
-  });
-}, {threshold:0, rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-/* Страховка: если наблюдатель промахнулся (переход по якорю, восстановление
-   позиции, ошибка) — всё, что попало в экран, показываем принудительно. */
-function sweep(){
-  document.querySelectorAll('.rv:not(.in)').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.top < innerHeight * 1.1 && r.bottom > -100) reveal(el);
-  });
-}
-addEventListener('scroll', sweep, {passive:true});
-addEventListener('load', sweep);
-setTimeout(sweep, 1200);
 
 /* FAQ: при загрузке всё закрыто, одновременно открыт только один ответ */
 const faqItems = [...document.querySelectorAll('.faq details')];
@@ -69,29 +40,61 @@ faqItems.forEach(item => {
   });
 });
 
-function countTo(el){
-  const to = +el.dataset.n, pre = el.dataset.pre || '';
-  if (reduce) { el.textContent = pre + to; return; }
-  const t0 = performance.now(), dur = 1100;
-  const tick = t => {
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
+/* Ручное переключение фотографий на первом экране. */
+const scenes = document.querySelectorAll('.hero-media picture');
+const controls = document.querySelector('.scene-controls');
+const captions = ['Банкет', 'Лекция', 'Свободная планировка'];
+let scene = 0;
+controls.hidden = false;
+controls.querySelectorAll('button').forEach((button, i) => {
+  button.addEventListener('click', () => {
+    scenes[scene].hidden = true;
+    scene = (scene + (i ? 1 : -1) + scenes.length) % scenes.length;
+    scenes[scene].hidden = false;
+    controls.querySelector('span').textContent = captions[scene];
+  });
+});
 
-/* лёгкий параллакс кадра в герое */
-const hmi = document.getElementById('hmi'), hm = document.getElementById('hm');
-if (!reduce && hmi) {
-  const par = () => {
-    const r = hm.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    hmi.style.transform = `translateY(${(-p * 34).toFixed(1)}px)`;
-  };
-  par(); addEventListener('scroll', par, {passive:true});
-}
+/* Один сбор за аренду независимо от тарифа и количества часов. */
+const rates = document.querySelector('.rates');
+const hours = document.querySelector('#hours');
+const [less, more] = document.querySelectorAll('.stepper button');
+const cleaning = Number(document.querySelector('#cleaning').dataset.cost);
+const rubles = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+let estimate = '';
+let requestedService = '';
+const updateQuote = (change = 0, userAction = false) => {
+  const rate = rates.querySelector(':checked');
+  const minimum = Number(rate.dataset.min);
+  const maximum = Number(rate.dataset.max);
+  const count = change ? Number(hours.value) + change : minimum;
+  const rent = count * Number(rate.value);
+  hours.value = count;
+  less.disabled = count <= minimum;
+  more.disabled = count >= maximum;
+  document.querySelector('#duration').textContent = 'Аренда за ' + count + ' ч';
+  document.querySelector('#rent').textContent = rubles(rent);
+  document.querySelector('#total').textContent = rubles(rent + cleaning);
+  if (userAction) {
+    estimate = rate.closest('label').querySelector('b').textContent + ', ' + count + ' ч, с клинингом ' + rubles(rent + cleaning);
+    trackGoal('price_calculated', {rate:rate.value, hours:count});
+  }
+};
+updateQuote();
+document.querySelector('#hours-row').hidden = false;
+document.querySelector('.quote').hidden = false;
+rates.addEventListener('change', () => updateQuote(0, true));
+less.addEventListener('click', () => updateQuote(-1, true));
+more.addEventListener('click', () => updateQuote(1, true));
+document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  link.addEventListener('click', () => {
+    requestedService = link.dataset.request || '';
+    const title = document.querySelector('#contact h2');
+    title.textContent = requestedService || 'Проверить дату';
+    const submit = document.querySelector('#request button[type="submit"]');
+    if (submit && !submit.disabled) submit.textContent = requestedService ? 'Отправить запрос' : 'Проверить дату и получить расчёт';
+  });
+});
 
 /* просмотр фото: клик по карточке галереи открывает снимок целиком */
 const lbEl = document.getElementById('lb');
@@ -182,20 +185,26 @@ if (calMobile.addEventListener) calMobile.addEventListener('change', calSyncView
 else calMobile.addListener(calSyncView);
 calSyncView();
 
+const keepCalFocus = trapFocus(calEl);
+let calTrigger;
 function calOpen(e){
+  calTrigger = e?.currentTarget || document.activeElement;
   if (e) e.preventDefault();
   calLoad();
   calEl.classList.add('open');
   document.body.style.overflow = 'hidden';
+  addEventListener('keydown', keepCalFocus);
+  calEl.querySelector('.md-x').focus();
   trackGoal('calendar_open');
 }
 function calClose(){
+  removeEventListener('keydown', keepCalFocus);
   calEl.classList.remove('open');
+  calTrigger?.focus({preventScroll:true});
   document.body.style.overflow = '';
 }
 calEl.addEventListener('click', e => { if (e.target === calEl) calClose(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && calEl.classList.contains('open')) calClose(); });
-// все кнопки проверки даты открывают календарь
 document.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', calOpen));
 
 /* cookie: выбор запоминается, баннер больше не показывается.
@@ -248,10 +257,10 @@ function ckApply(v){
     if (saved?.version === CK_VERSION) v=saved.value;
   }catch(e){}
   if (v) { ckApply(v); return; }
-  setTimeout(()=>document.getElementById('ck').classList.add('show'), 1400);
+  document.getElementById('ck').classList.add('show');
 })();
 
-/* Карта Яндекса не получает данны до явного нажатия посетителя. */
+/* Карта Яндекса не получает данные до явного нажатия посетителя. */
 document.getElementById('map-load')?.addEventListener('click', () => {
   const map = document.getElementById('venue-map');
   if (!map || map.querySelector('iframe')) return;
@@ -316,12 +325,23 @@ function trapFocus(box){
 /* ── форма заявки: маска, проверка, состояния ─────────────────── */
 const LEAD_URL = 'api/lead.php';
 
+function campaignSource(){
+  if (!metrikaReady) return '';
+  const params = new URLSearchParams(location.search);
+  return ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .filter(key => params.get(key))
+    .map(key => key + '=' + params.get(key).slice(0, 80))
+    .join(' / ');
+}
+
 (function(){
   const form = document.querySelector('.form');
   if (!form) return;
+  form.hidden = false;
   const tel  = form.querySelector('input[name="phone"]');
   const name = form.querySelector('input[name="name"]');
   const btn  = form.querySelector('button[type="submit"]');
+  form.addEventListener('input', () => trackGoal('lead_start'), {once:true});
   const ok   = form.querySelector('input[type="checkbox"]');
   const consent = form.querySelector('.cons');
   const consentErr = form.querySelector('.consent-error');
@@ -363,8 +383,6 @@ const LEAD_URL = 'api/lead.php';
 
   const check = () => {
     let good = true;
-    if (!name.value.trim()) { setErr(name, 'Напишите, как к вам обращаться'); good = false; }
-    else setErr(name, '');
     if (tel.value.replace(/\D/g, '').length !== 11) { setErr(tel, 'Введите номер полностью'); good = false; }
     else setErr(tel, '');
     if (ok && !ok.checked) {
@@ -395,6 +413,7 @@ const LEAD_URL = 'api/lead.php';
       return;
     }
 
+    const originalText = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Отправляем…';
 
@@ -405,7 +424,8 @@ const LEAD_URL = 'api/lead.php';
         body: JSON.stringify({
           name:  name.value.trim(),
           phone: tel.value,
-          date:  form.querySelector('input[name="date"]')?.value.trim() || '',
+          date: [requestedService, form.elements.date.value.trim(), estimate && !requestedService ? 'Пример расчёта: ' + estimate : ''].filter(Boolean).join(' / '),
+          campaign: campaignSource(),
           company: form.querySelector('input[name="company"]')?.value || '',
           consent: true,
           consent_version: '2026-09-08',
@@ -421,6 +441,8 @@ const LEAD_URL = 'api/lead.php';
       done.textContent = 'Запрос получен. Менеджер проверит дату и свяжется с вами.';
       trackGoal('lead_success');
       form.replaceChildren(done);
+      done.tabIndex = -1;
+      done.focus();
     } catch (err) {
       trackGoal('lead_error');
       // заявка не должна теряться: показываем запасной путь связи
@@ -436,7 +458,7 @@ const LEAD_URL = 'api/lead.php';
         'позвоните <a href="tel:+79853624558">+7 985 362-45-58</a> ' +
         'или в <a href="https://t.me/shipovegor" target="_blank" rel="noopener">Telegram</a>.';
       btn.disabled = false;
-      btn.textContent = 'Отправить запрос';
+      btn.textContent = originalText;
     }
   });
 })();
