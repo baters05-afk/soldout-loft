@@ -209,6 +209,53 @@ function openExample(){
 openExample();
 addEventListener('hashchange', openExample);
 
+/* Видео загружается только после нажатия. Без JS остаётся плеер браузера. */
+const tourTrack = document.querySelector('.tour-track');
+const tourClips = [...tourTrack.querySelectorAll('video')];
+const tourNav = document.querySelector('.tour-nav');
+tourNav.hidden = false;
+// Три ролика с привязкой к центру: начало, середина и конец ленты.
+const tourStep = () => (tourTrack.scrollWidth - tourTrack.clientWidth) / 2;
+function showLinkedTour() {
+  const index = tourClips.findIndex(clip => '#' + clip.closest('figure').id === location.hash);
+  if (index >= 0) tourTrack.scrollLeft = index * tourStep();
+}
+showLinkedTour();
+window.addEventListener('hashchange', showLinkedTour);
+tourNav.querySelectorAll('button').forEach((button, i) => {
+  button.addEventListener('click', () => {
+    const step = tourStep();
+    if (!step) return;
+    const current = Math.round(tourTrack.scrollLeft / step);
+    const next = (current + (i ? 1 : -1) + tourClips.length) % tourClips.length;
+    tourTrack.scrollTo({left:next * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+});
+const tourObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting && !document.fullscreenElement && !target.webkitDisplayingFullscreen) target.pause();
+  }
+}) : null;
+tourClips.forEach(video => {
+  const button = video.parentElement.querySelector('.tour-play');
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    button.hidden = true;
+    video.controls = true;
+    video.focus({preventScroll:true});
+    video.play().catch(() => {
+      // Встроенные элементы управления остаются доступны для повторной попытки.
+      video.controls = true;
+    });
+  });
+  video.addEventListener('play', () => {
+    tourClips.forEach(other => { if (other !== video) other.pause(); });
+    window.trackGoal?.('tour_play', {clip:video.closest('figure').id});
+  });
+  tourObserver?.observe(video);
+});
+
 /* просмотр фото: клик по карточке галереи открывает снимок целиком */
 const lbEl = document.getElementById('lb');
 const lbImg = document.getElementById('lb-img');

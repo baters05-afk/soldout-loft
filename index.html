@@ -210,7 +210,7 @@
      после этого не перезапрашивает их даже при перезагрузке. Сменить номер версии —
      единственный способ отдать посетителю новый файл. Правится при каждом
      изменении site.css / site.js. -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261231-1">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231-2">
 </head>
 <body>
 
@@ -223,7 +223,7 @@
     <a href="#formats">Форматы</a>
     <a href="#included">Включено</a>
     <a href="#catering">Кейтеринг</a>
-    <a href="#space">Пространство</a>
+    <a href="#space">Фото и видео</a>
     <a href="#plan">План</a>
     <a href="#faq">Вопросы</a>
     <a href="#address">Контакты</a>
@@ -539,17 +539,57 @@
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-04-640.webp 640w, assets/opt/ev-04-1024.webp 1024w, assets/opt/ev-04-1600.webp 1600w"><img src="assets/opt/ev-04-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Входная зона лофта с гардеробом"></picture><figcaption>Вход · гардероб</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-05-640.webp 640w, assets/opt/ev-05-1024.webp 1024w, assets/opt/ev-05-1600.webp 1600w"><img src="assets/opt/ev-05-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Санузлы лофта"></picture><figcaption>Два санузла</figcaption></figure>
     </div>
-    <figure class="loft-tour" id="tour">
-      <video controls playsinline muted preload="none" width="1152" height="648" poster="/assets/opt/loft-tour.webp" aria-label="Видеообзор зала SOLDOUT" aria-describedby="tour-description">
-        <source src="/assets/opt/loft-tour.mp4" type="video/mp4">
-        <a href="/assets/opt/loft-tour.mp4">Открыть видеообзор</a>
-      </video>
-      <figcaption>
-        <h3 class="h3">По лофту за 21 секунду</h3>
-        <p id="tour-description">За аркой открывается основной зал. Вдоль окон стоят диваны, напротив них барная стойка. В центре видно, сколько места остаётся для столов или танцпола.</p>
-        <a class="btn btn-o" href="#contact" data-request="Просмотр зала">Записаться на просмотр</a>
-      </figcaption>
-    </figure>
+    <div class="loft-tour" id="tour" role="region" aria-labelledby="tour-title">
+      <div class="tour-head">
+        <h2 class="h2" id="tour-title">Лофт на видео</h2>
+        <div class="tour-nav" hidden>
+          <button class="gal-btn" type="button" aria-label="Предыдущее видео">‹</button>
+          <button class="gal-btn" type="button" aria-label="Следующее видео">›</button>
+        </div>
+      </div>
+      <div class="tour-track">
+        <figure id="tour-hall">
+          <div class="tour-player">
+            <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/opt/tour-hall.webp" aria-label="Обзор лофта" aria-describedby="desc-hall">
+              <source src="/assets/opt/tour-hall.mp4" type="video/mp4">
+              <a href="/assets/opt/tour-hall.mp4">Открыть видео «Обзор лофта»</a>
+            </video>
+            <button type="button" class="tour-play" aria-label="Смотреть «Обзор лофта»" hidden>
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+            </button>
+          </div>
+          <figcaption>Обзор лофта<span>0:49</span></figcaption>
+          <p id="desc-hall" hidden>Из прихожей через арку в основной зал, затем в гримёрную и обратно к барной стойке.</p>
+        </figure>
+        <figure id="tour-evening">
+          <div class="tour-player">
+            <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/opt/tour-evening.webp" aria-label="Вечерний свет" aria-describedby="desc-evening">
+              <source src="/assets/opt/tour-evening.mp4" type="video/mp4">
+              <a href="/assets/opt/tour-evening.mp4">Открыть видео «Вечерний свет»</a>
+            </video>
+            <button type="button" class="tour-play" aria-label="Смотреть «Вечерний свет»" hidden>
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+            </button>
+          </div>
+          <figcaption>Вечерний свет<span>0:09</span></figcaption>
+          <p id="desc-evening" hidden>Свет в зале гаснет, остаются гирлянды над танцполом и подсветка у окон.</p>
+        </figure>
+        <figure id="tour-lecture">
+          <div class="tour-player">
+            <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/opt/tour-lecture.webp" aria-label="Лекция в лофте" aria-describedby="desc-lecture">
+              <source src="/assets/opt/tour-lecture.mp4" type="video/mp4">
+              <a href="/assets/opt/tour-lecture.mp4">Открыть видео «Лекция в лофте»</a>
+            </video>
+            <button type="button" class="tour-play" aria-label="Смотреть «Лекция в лофте»" hidden>
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+            </button>
+          </div>
+          <figcaption>Лекция в лофте<span>0:20</span></figcaption>
+          <p id="desc-lecture" hidden>Стулья стоят рядами перед экраном. Спикеры выступают с микрофонами, для перерыва подготовлены фуршетные столы.</p>
+        </figure>
+      </div>
+      <a class="btn btn-o" href="#contact" data-request="Просмотр зала">Записаться на просмотр</a>
+    </div>
   </div>
 </section>
 
@@ -755,7 +795,7 @@
         <h4>Разделы</h4>
         <a href="#formats">Форматы</a><a href="#price">Цены</a>
         <a href="#catering">Кейтеринг</a>
-        <a href="#space">Пространство</a><a href="#faq">Вопросы</a>
+        <a href="#space">Фото и видео</a><a href="#faq">Вопросы</a>
       </div>
       <div>
         <h4>Связь</h4>
@@ -856,7 +896,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
 </a>
 
-<script src="/assets/js/shared.js?v=20261231-1" defer></script>
-<script src="assets/js/site.js?v=20261231-1" defer></script>
+<script src="/assets/js/shared.js?v=20261231-2" defer></script>
+<script src="assets/js/site.js?v=20261231-2" defer></script>
 </body>
 </html>

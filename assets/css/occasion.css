@@ -27,7 +27,7 @@
 .occasion-detail p{margin-top:8px}
 .occasion-detail picture{align-self:start;aspect-ratio:1;min-height:0;width:100%}
 .inline-link{display:inline-flex;align-items:center;min-height:44px;color:var(--slate-d);text-decoration:underline;text-underline-offset:4px}
-.occasion-detail .inline-link{margin-top:16px}
+.occasion-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}
 .occasion footer::before{opacity:.05}
 .occasion-contacts{border-top:1px solid var(--ink-12);display:flex;flex-wrap:wrap;gap:0 32px;padding-top:20px}
 .occasion-contacts a{padding-block:10px;color:var(--slate-d);min-height:44px}

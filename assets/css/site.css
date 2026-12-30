@@ -264,18 +264,34 @@ section{padding-block:clamp(64px,8vw,120px)}
   font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
   background:linear-gradient(transparent,rgba(0,8,13,.8))}
 
-.loft-tour{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
-  align-items:center;gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,64px)}
-.loft-tour video{display:block;width:100%;height:auto;border-radius:var(--r);background:var(--ink)}
-.loft-tour p{margin:12px 0 24px;max-width:52ch}
-.loft-tour .btn{max-width:100%;white-space:normal;text-align:center}
+.loft-tour{margin-top:clamp(48px,6vw,80px);scroll-margin-top:16px}
+.tour-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.tour-nav{display:none;gap:8px}
+.tour-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.tour-track figure{min-width:0;scroll-margin-top:100px}
+.tour-player{position:relative}
+.tour-player video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:var(--r);background:var(--ink)}
+.tour-player video:focus-visible,.tour-play:focus-visible{outline:3px solid var(--slate);outline-offset:-4px}
+.tour-play{position:absolute;inset:0;border:0;background:transparent;border-radius:var(--r);cursor:pointer}
+.tour-play svg{display:block;box-sizing:content-box;margin:auto;padding:17px;border-radius:50%;color:var(--ink);background:var(--white)}
+.tour-play:hover svg{color:var(--white);background:var(--slate)}
+.tour-track figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px;font-size:1.15rem;font-weight:500}
+.tour-track figcaption span{font-weight:400;font-size:.95rem;color:var(--slate-d);font-variant-numeric:tabular-nums}
+.loft-tour .btn{margin-top:24px;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:700px){
+  .tour-head{margin-bottom:16px}
+  .tour-head .h2{font-size:clamp(1.55rem,7.5vw,2rem)}
+  .tour-nav:not([hidden]){display:flex}
+  .tour-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:6px;margin-block:-6px}
+  .tour-track figure{flex:0 0 min(80%,340px);scroll-snap-align:center;scroll-margin-top:80px}
+  .tour-track figcaption{font-size:1.05rem}
+}
 .wayfinding{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px;margin-top:24px}
 .wayfinding picture{position:relative;display:block;aspect-ratio:1.05;overflow:hidden;border-radius:var(--r)}
 .wayfinding picture+picture{aspect-ratio:auto}
 .wayfinding img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wayfinding figcaption{grid-column:1/-1;max-width:54ch}
 @media(max-width:860px){
-  .loft-tour{grid-template-columns:100%;gap:20px}
   .wayfinding{gap:8px}
   .wayfinding picture{aspect-ratio:1.3}
   .wayfinding picture+picture{aspect-ratio:auto}
