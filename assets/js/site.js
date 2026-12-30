@@ -43,7 +43,7 @@ faqItems.forEach(item => {
 /* Ручное переключение фотографий на первом экране. */
 const scenes = document.querySelectorAll('.hero-media picture');
 const controls = document.querySelector('.scene-controls');
-const captions = ['Банкет', 'Лекция', 'Свободная планировка'];
+const captions = ['Ужин у окон', 'Основной зал', 'Лекция', 'Круглые столы'];
 let scene = 0;
 controls.hidden = false;
 controls.querySelectorAll('button').forEach((button, i) => {
@@ -53,6 +53,16 @@ controls.querySelectorAll('button').forEach((button, i) => {
     scenes[scene].hidden = false;
     controls.querySelector('span').textContent = captions[scene];
   });
+});
+
+const formatPhoto = document.querySelector('.format-view img');
+document.querySelectorAll('#formats [data-img]').forEach(link => {
+  const preview = () => {
+    formatPhoto.src = '/assets/opt/' + link.dataset.img + '.webp';
+    formatPhoto.alt = link.dataset.alt;
+  };
+  link.addEventListener('mouseenter', preview);
+  link.addEventListener('focus', preview);
 });
 
 /* Стоимость аренды. Цену по запросу никогда не считаем нулевой. */
@@ -171,6 +181,13 @@ document.querySelectorAll('a[href="#price"]:not(.short-link)').forEach(link => {
   link.addEventListener('click', () => {
     includeEstimate = true;
     showRequest('');
+    if (link.hasAttribute('data-tables')) {
+      if (['short', '4000'].includes(rates.querySelector(':checked').value)) {
+        document.getElementById('weekday-rate').checked = true;
+        updateQuote(true);
+      }
+      tables.nextElementSibling.focus({preventScroll:true});
+    }
   });
 });
 document.querySelector('.short-link').addEventListener('click', () => {
@@ -236,7 +253,8 @@ const tourObserver = 'IntersectionObserver' in window ? new IntersectionObserver
     if (!isIntersecting && !document.fullscreenElement && !target.webkitDisplayingFullscreen) target.pause();
   }
 }) : null;
-tourClips.forEach(video => {
+const players = [...document.querySelectorAll('.tour-player video')];
+players.forEach(video => {
   const button = video.parentElement.querySelector('.tour-play');
   video.controls = false;
   button.hidden = false;
@@ -250,7 +268,7 @@ tourClips.forEach(video => {
     });
   });
   video.addEventListener('play', () => {
-    tourClips.forEach(other => { if (other !== video) other.pause(); });
+    players.forEach(other => { if (other !== video) other.pause(); });
     window.trackGoal?.('tour_play', {clip:video.closest('figure').id});
   });
   tourObserver?.observe(video);
@@ -260,10 +278,12 @@ tourClips.forEach(video => {
 const lbEl = document.getElementById('lb');
 const lbImg = document.getElementById('lb-img');
 const shots = [...document.querySelectorAll('.gal figure')].map(f => ({
-  src: f.querySelector('img').getAttribute('src'),
+  src: f.dataset.full || f.querySelector('source[type="image/webp"]')?.srcset.split(',').pop().trim().split(' ')[0] || f.querySelector('img').getAttribute('src'),
   alt: f.querySelector('img').alt,
   cap: (f.querySelector('figcaption') || {}).textContent || ''
 }));
+const keepPhotoFocus = trapFocus(lbEl);
+let lbTrigger;
 let lbI = 0;
 function lbShow(i){
   lbI = (i + shots.length) % shots.length;
@@ -274,11 +294,19 @@ function lbShow(i){
 }
 function lbOpen(i){
   lbShow(i);
+  lbTrigger = document.querySelectorAll('.gal figure')[i];
   lbEl.classList.add('open');
+  lbEl.querySelector('.lb-x').focus({preventScroll:true});
+  addEventListener('keydown', keepPhotoFocus);
   document.body.style.overflow='hidden';
   window.trackGoal?.('gallery_open', {image:i + 1});
 }
-function lbClose(){ lbEl.classList.remove('open'); document.body.style.overflow=''; }
+function lbClose(){
+  removeEventListener('keydown', keepPhotoFocus);
+  lbEl.classList.remove('open');
+  document.body.style.overflow='';
+  lbTrigger?.focus({preventScroll:true});
+}
 function lbGo(d){ lbShow(lbI + d); }
 document.querySelectorAll('.gal figure').forEach((f, i) => {
   f.addEventListener('click', () => lbOpen(i));

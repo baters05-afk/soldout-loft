@@ -5,9 +5,10 @@
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,88px);align-items:center
 }
 .occasion-intro{padding-bottom:clamp(40px,5vw,72px)}
-.occasion-intro .h1{font-size:clamp(2.5rem,4vw,4.25rem);text-wrap:balance;line-height:1.05}
+.occasion-intro .h1{font-size:clamp(2.5rem,4.4vw,4.5rem);font-weight:400;letter-spacing:-.04em;text-wrap:balance;line-height:1.05}
 .occasion-intro picture,.occasion-detail picture{display:block;overflow:hidden;border-radius:var(--r);align-self:stretch;position:relative;min-height:clamp(420px,38vw,560px)}
 .occasion picture img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.occasion .location{color:var(--slate-d);margin-top:14px}
 .occasion-text,.occasion-cost{margin-top:24px}
 .occasion-text,.occasion-detail p,.example-layout p,.occasion-visit p{max-width:58ch;color:#36414a;line-height:1.55}
 .occasion-cost{font-weight:500;font-size:1.2rem}
@@ -23,7 +24,7 @@
 .cost-lines .sum{font-size:1.4rem;font-weight:500}
 .cost-lines>div:last-child{font-size:.95rem;color:var(--slate-d);border:0}
 .example-layout .btn{margin-top:16px}
-.occasion-detail h3{margin-top:24px;font-size:1.2rem}
+.occasion-detail h3{margin-top:24px;padding-top:18px;border-top:1px solid var(--grey);font-weight:500;color:var(--slate-d);font-size:1.22rem}
 .occasion-detail p{margin-top:8px}
 .occasion-detail picture{align-self:start;aspect-ratio:1;min-height:0;width:100%}
 .inline-link{display:inline-flex;align-items:center;min-height:44px;color:var(--slate-d);text-decoration:underline;text-underline-offset:4px}
@@ -34,7 +35,7 @@
 .occasion-contacts a:hover,.inline-link:hover{color:var(--ink);text-decoration:underline}
 @media(max-width:860px){
   .occasion-intro,.occasion-detail,.example-layout{grid-template-columns:100%;gap:24px}
-  .occasion-intro picture,.occasion-detail picture{grid-row:1;min-height:0;aspect-ratio:1.65}
+  .occasion-intro picture,.occasion-detail picture{grid-row:1;min-height:0;aspect-ratio:1.48}
   .occasion .crumbs{margin:4px 0}
   .occasion-intro .h1{font-size:clamp(2rem,7vw,3rem);text-wrap:pretty}
   .occasion-text,.occasion-cost,.occasion .hero-act{margin-top:16px}

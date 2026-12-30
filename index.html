@@ -59,6 +59,8 @@
       "hasMap": "https://yandex.ru/maps/org/41831610758",
       "maximumAttendeeCapacity": 100,
       "image": [
+        "https://soloft.ru/assets/opt/dinner-wide.webp",
+        "https://soloft.ru/assets/opt/flowers.webp",
         "https://soloft.ru/assets/opt/banquet-1024.jpg",
         "https://soloft.ru/assets/opt/ev-03-1024.jpg",
         "https://soloft.ru/assets/opt/ev-02-1024.jpg"
@@ -164,7 +166,8 @@
         }
       ],
       "sameAs": [
-        "https://soldout-loft.clients.site/"
+        "https://soldout-loft.clients.site/",
+        "https://yandex.ru/maps/org/41831610758"
       ]
     },
     {
@@ -196,9 +199,96 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://soloft.ru/assets/opt/banquet-1024.jpg"
+        "url": "https://soloft.ru/assets/opt/dinner-wide.webp"
       },
       "mainEntity": {
+        "@id": "https://soloft.ru/#venue"
+      },
+      "video": [
+        {
+          "@id": "https://soloft.ru/#tour-hall"
+        },
+        {
+          "@id": "https://soloft.ru/#tour-evening"
+        },
+        {
+          "@id": "https://soloft.ru/#tour-lecture"
+        },
+        {
+          "@id": "https://soloft.ru/#round-tables"
+        },
+        {
+          "@id": "https://soloft.ru/#long-table"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://soloft.ru/#tour-hall",
+      "name": "Видеообзор лофта SOLDOUT в Москве",
+      "description": "Из прихожей через арку в основной зал, затем в гримёрную и обратно к барной стойке.",
+      "inLanguage": "ru-RU",
+      "thumbnailUrl": "https://soloft.ru/assets/opt/tour-hall.webp",
+      "contentUrl": "https://soloft.ru/assets/opt/tour-hall.mp4",
+      "uploadDate": "2026-12-31",
+      "duration": "PT49S",
+      "about": {
+        "@id": "https://soloft.ru/#venue"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://soloft.ru/#tour-evening",
+      "name": "Вечернее освещение в SOLDOUT",
+      "description": "Свет в зале гаснет, остаются гирлянды над танцполом и подсветка у окон.",
+      "inLanguage": "ru-RU",
+      "thumbnailUrl": "https://soloft.ru/assets/opt/tour-evening.webp",
+      "contentUrl": "https://soloft.ru/assets/opt/tour-evening.mp4",
+      "uploadDate": "2026-12-31",
+      "duration": "PT9S",
+      "about": {
+        "@id": "https://soloft.ru/#venue"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://soloft.ru/#tour-lecture",
+      "name": "Зал для лекции и конференции",
+      "description": "Стулья стоят рядами перед экраном. Спикеры выступают с микрофонами, для перерыва подготовлены фуршетные столы.",
+      "inLanguage": "ru-RU",
+      "thumbnailUrl": "https://soloft.ru/assets/opt/tour-lecture.webp",
+      "contentUrl": "https://soloft.ru/assets/opt/tour-lecture.mp4",
+      "uploadDate": "2026-12-31",
+      "duration": "PT20S",
+      "about": {
+        "@id": "https://soloft.ru/#venue"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://soloft.ru/#round-tables",
+      "name": "Банкет с круглыми столами",
+      "description": "Зимняя сервировка зала с круглыми столами для отдельных компаний.",
+      "inLanguage": "ru-RU",
+      "thumbnailUrl": "https://soloft.ru/assets/opt/round-tables.webp",
+      "contentUrl": "https://soloft.ru/assets/opt/round-tables.mp4",
+      "uploadDate": "2026-12-31",
+      "duration": "PT8S",
+      "about": {
+        "@id": "https://soloft.ru/#venue"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://soloft.ru/#long-table",
+      "name": "Ужин за общим столом",
+      "description": "Пример банкетной рассадки за одним длинным столом при свечах.",
+      "inLanguage": "ru-RU",
+      "thumbnailUrl": "https://soloft.ru/assets/opt/long-table.webp",
+      "contentUrl": "https://soloft.ru/assets/opt/long-table.mp4",
+      "uploadDate": "2026-12-31",
+      "duration": "PT5S",
+      "about": {
         "@id": "https://soloft.ru/#venue"
       }
     }
@@ -210,22 +300,20 @@
      после этого не перезапрашивает их даже при перезагрузке. Сменить номер версии —
      единственный способ отдать посетителю новый файл. Правится при каждом
      изменении site.css / site.js. -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261231-2">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231-3">
 </head>
-<body>
+<body class="home">
 
 <header id="hdr">
   <a href="#top" class="logo">
     <img class="logo-dark" src="assets/brand/logo-h-dark-c.png?v=20260807" width="1530" height="262" alt="SOLDOUT">
   </a>
   <nav id="site-nav" aria-label="Основная навигация">
-    <a href="#price">Цены</a>
-    <a href="#formats">Форматы</a>
-    <a href="#included">Включено</a>
-    <a href="#catering">Кейтеринг</a>
     <a href="#space">Фото и видео</a>
-    <a href="#plan">План</a>
-    <a href="#faq">Вопросы</a>
+    <a href="#formats">Форматы</a>
+    <a href="#price">Цены</a>
+    <a href="#included">Оснащение</a>
+    <a href="#catering">Кейтеринг</a>
     <a href="#address">Контакты</a>
   </nav>
   <div class="hd-r">
@@ -239,36 +327,59 @@
 <main>
 <section class="hero" id="top">
   <div class="hero-copy">
-    <h1 class="h1">Лофт SOLDOUT <br>в Москве</h1>
-    <p class="location">5 минут от метро «Электрозаводская»</p>
-    <p class="hero-sub">Банкет до 50 гостей, лекция до 80, фуршет до 100. Звук, проектор и администратор включены. Можно шуметь всю ночь.</p>
-    <div class="hero-rates">
-      <p>Пн–чт, 5 часов <strong>от 33 000 ₽</strong></p>
-      <p>Пт–вс и праздники, 6 часов <strong>от 51 000 ₽</strong></p>
-      <p class="cleaning">Обязательный клининг 3 000 ₽ уже включён.</p>
-    </div>
+    <h1 class="h1">Лофт для событий<br>в Москве</h1>
+    <a class="location" href="#address"><svg width="19" height="21" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 10c0 6-9 14-9 14S3 16 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>5 минут от метро «Электрозаводская»</a>
     <div class="hero-act">
-      <a class="btn btn-p" href="#price">Рассчитать стоимость</a>
-      <a class="btn btn-o" href="https://t.me/shipovegor" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-p" href="#price">Рассчитать стоимость <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="watch" href="#tour"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="currentColor"/><path d="m18 15 11 7-11 7Z" fill="currentColor"/></svg>Видеообзор</a>
     </div>
   </div>
   <div class="hero-media" role="region" aria-label="Варианты оформления зала">
-    <picture><source type="image/webp" sizes="(max-width:860px) 100vw, 52vw" srcset="assets/opt/banquet-640.webp 640w, assets/opt/banquet-1024.webp 1024w"><img src="assets/opt/banquet-1024.jpg" width="1024" height="683" fetchpriority="high" alt="Сервировка круглых столов в зале SOLDOUT"></picture>
-    <picture hidden><source type="image/webp" srcset="assets/opt/ev-03-1024.webp"><img src="assets/opt/ev-03-1024.jpg" width="1024" height="683" loading="lazy" alt="Зал со стульями в театральной рассадке"></picture>
-    <picture hidden><source type="image/webp" srcset="assets/opt/hero-1024.webp"><img src="assets/opt/hero-1024.jpg" width="1024" height="683" loading="lazy" alt="Зал с арочными окнами без мебели"></picture>
+    <picture><source type="image/webp" srcset="assets/opt/wedding-dinner-1024.webp 1024w, assets/opt/dinner-wide.webp 1920w" sizes="100vw"><img src="assets/opt/wedding-dinner-1024.jpg" width="1024" height="683" fetchpriority="high" alt="Длинный банкетный стол у арочных окон лофта SOLDOUT"></picture>
+    <picture hidden><img src="assets/opt/ev-02-1600.webp" width="1600" height="1067" alt="Основной зал при дневном свете" loading="lazy"></picture>
+    <picture hidden><img src="assets/opt/ev-03-1600.webp" width="1600" height="1067" alt="Ряды стульев перед экраном" loading="lazy"></picture>
+    <picture hidden><img src="assets/opt/banquet-1024.webp" width="1024" height="683" alt="Сервировка круглых столов для банкета" loading="lazy"></picture>
     <div class="scene-controls" hidden>
-      <span aria-live="polite">Банкет</span>
+      <span aria-live="polite">Ужин у окон</span>
       <button type="button" aria-label="Предыдущее фото">←</button>
       <button type="button" aria-label="Следующее фото">→</button>
     </div>
   </div>
 </section>
 
+<div class="overview">
+  <div class="wrap">
+    <div><strong>150 м²</strong>Основной зал</div>
+    <div><strong>До 100 гостей</strong>До 50 на банкете</div>
+    <div><strong>От 33 000 ₽</strong>Пн–чт, 5 часов</div>
+    <div><strong>От 51 000 ₽</strong>Пт–вс и праздники, 6 часов</div>
+    <p>Обязательный клининг 3 000 ₽ включён в обе суммы.</p>
+  </div>
+</div>
 <aside id="ck" class="ck" aria-label="Файлы cookie">
   <p>С вашего согласия используем cookie для Яндекс Метрики. <a href="/privacy">Подробнее</a></p>
   <button type="button" onclick="ckSet('essential')">Без аналитики</button>
   <button type="button" onclick="ckSet('all')">Хорошо</button>
 </aside>
+
+<section id="formats">
+  <div class="wrap formats-layout">
+    <div class="format-view">
+      <img src="/assets/opt/flowers.webp" width="1440" height="960" alt="Стол с цветами для свадебного ужина" loading="lazy">
+    </div>
+    <div>
+      <h2 class="h2">Ваше событие</h2>
+      <ul class="event-links">
+        <li><a href="/loft-dlya-svadby" data-img="flowers" data-alt="Стол с цветами для свадебного ужина"><span>Свадьба<small>Банкет до 50 гостей</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="/loft-na-den-rozhdeniya" data-img="hall-01-1024" data-alt="Дискошары и конфетти на вечеринке"><span>День рождения<small>Можно танцевать всю ночь</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="/loft-dlya-korporativa" data-img="winter-dinner" data-alt="Сервировка зала для новогоднего корпоратива"><span>Корпоратив<small>Фуршет до 100 гостей</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="/zal-dlya-konferencii" data-img="ev-03-1024" data-alt="Зал с рядами стульев перед экраном"><span>Конференция<small>До 80 слушателей, экран 3 м</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="/loft-dlya-semok" data-img="loft-02-1024" data-alt="Свет из арочных окон у диванов"><span>Фото- и видеосъёмки<small>Дневной свет, гримёрная на шесть мест</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      </ul>
+      <a class="short-link" href="#price">Узнать стоимость короткой съёмки</a>
+    </div>
+  </div>
+</section>
 
 <section id="price">
   <span class="quote-anchor" id="smeta-birthday" aria-hidden="true"></span>
@@ -281,7 +392,7 @@
     <div class="estimate">
       <h2 class="h2">Стоимость аренды</h2>
       <fieldset class="rates">
-        <legend>В минимум входит клининг 3 000 ₽</legend>
+        <legend>В стоимость включён обязательный клининг 3 000 ₽</legend>
         <label><input type="radio" name="rate" value="6000" id="weekday-rate" data-min="5" data-max="13" checked>
           <span><b>Пн–чт</b><small>10:00–23:00, от 5 часов</small></span><span>6 000 ₽/ч<small>от 33 000 ₽</small></span></label>
         <label><input type="radio" name="rate" value="8000" data-min="6" data-max="24">
@@ -346,7 +457,7 @@
     </div>
     <div id="contact">
       <h2 class="h2">Проверить дату</h2>
-      <p>Ответим за 15 минут с 10:00 до 22:00 по Москве. <span id="booking-note">Предоплата 10% входит в итоговую сумму.</span></p>
+      <p>На связи с 10:00 до 22:00 по Москве. <span id="booking-note">Предоплата 10% входит в итоговую сумму.</span></p>
       <a class="calendar-link" href="#request" data-cal>Посмотреть календарь занятости</a>
       <form hidden class="form" id="request" method="post" action="api/lead.php">
         <div id="request-summary" hidden><p></p><a href="#price">Изменить расчёт</a></div>
@@ -368,148 +479,75 @@
   </div>
 </section>
 
-<section id="formats">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Аренда лофта для мероприятий</h2>
-      <p class="lead">Основной зал площадью 150 м² подходит для банкета, лекции или вечеринки. В отдельной гримёрной шесть мест.</p>
-    </div>
-
-    <ul class="event-links" aria-label="Условия и примеры смет">
-      <li><a href="/loft-na-den-rozhdeniya">День рождения <span aria-hidden="true">→</span></a></li>
-      <li><a href="/loft-dlya-svadby">Свадьба <span aria-hidden="true">→</span></a></li>
-      <li><a href="/loft-dlya-korporativa">Корпоратив <span aria-hidden="true">→</span></a></li>
-      <li><a href="/zal-dlya-konferencii">Конференция <span aria-hidden="true">→</span></a></li>
-      <li><a href="/loft-dlya-semok">Фото и видео <span aria-hidden="true">→</span></a></li>
-    </ul>
-    <div class="fmt">
-      <article class="fmt-c">
-        <picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/training-circle-640.webp 640w, assets/opt/training-circle-960.webp 960w"><img src="assets/opt/training-circle-960.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Круговая рассадка для тренинга перед проекционным экраном"></picture>
-        <h3 class="h3">Конференции<br>и обучение</h3>
-        <p>Проектор, экран 3 м, микрофоны, розетки по периметру. Кофе-брейк — в зоне бара.</p>
-        <div class="fmt-cap">до 80 гостей · театр</div>
-      </article>
-      <article class="fmt-c">
-        <picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/hall-01-640.webp 640w, assets/opt/hall-01-1024.webp 1024w, assets/opt/hall-01-1600.webp 1600w"><img src="assets/opt/hall-01-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Вечеринка: диско-шары и конфетти"></picture>
-        <h3 class="h3">Вечеринки<br>и корпоративы</h3>
-        <p>Дискошары, светомузыка и барная стойка уже на месте. Соседей за стеной нет.</p>
-        <div class="fmt-cap">до 100 гостей · фуршет</div>
-      </article>
-      <article class="fmt-c">
-        <picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-02-640.webp 640w, assets/opt/ev-02-1024.webp 1024w, assets/opt/ev-02-1600.webp 1600w"><img src="assets/opt/ev-02-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Пустой зал при дневном свете"></picture>
-        <h3 class="h3">Съёмки<br>и контент</h3>
-        <p>Готовая фотозона, дневной свет с двух сторон, подъезд к дверям для разгрузки.</p>
-        <a class="fmt-cap short-link" href="#price">Узнать цену съёмки от 2 часов</a>
-      </article>
-      <article class="fmt-c">
-        <picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/wedding-banquet-640.webp 640w, assets/opt/wedding-banquet-960.webp 960w"><img src="assets/opt/wedding-banquet-960.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Свадебный банкет с круглыми столами и цветочным оформлением"></picture>
-        <h3 class="h3">Свадьбы<br>и банкеты</h3>
-        <p>Круглые столы, гримерная для сборов, отдельный вход — гости не мешают подготовке.</p>
-        <div class="fmt-cap">до 50 гостей · банкет</div>
-      </article>
-      <article class="fmt-c fmt-c-feature">
-        <picture><source type="image/webp" sizes="(max-width:700px) 100vw, 65vw" srcset="assets/opt/practices-640.webp 640w, assets/opt/practices-960.webp 960w"><img src="assets/opt/practices-960.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Зал SOLDOUT с раскладкой ковриков для группового занятия"></picture>
-        <div class="fmt-copy">
-          <h3 class="h3">Практики<br>и тренинги</h3>
-          <p>Свободная планировка для йоги, телесных практик, мастер-классов и групповых занятий.</p>
-          <div class="fmt-cap">до 40 участников · свободная планировка</div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ ЧТО ВХОДИТ ═══════════ -->
 <section id="included">
-  <div class="wrap">
-    <div class="sh">
-      <h2 class="h2">Что входит в аренду</h2>
-      <p class="lead">В вашем распоряжении вся площадка, включая гримёрную и барную зону.</p>
+  <div class="wrap amenities">
+    <div>
+      <h2 class="h2">Что входит <br>в аренду</h2>
+      <p class="lead">Весь лофт будет в вашем распоряжении. Администратор встретит гостей и поможет подключить оборудование.</p>
+      <a href="#plan" class="textlink">План зала и размеры</a>
     </div>
-
-    <div class="bento">
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/><path d="M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></i>
-        <b>Звук</b><span>Колонки, микшер, два радиомикрофона, подключение ноутбука</span>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="11.6" rx="1.4"/><path d="M12 15.8V20M8.5 20h7"/></svg></i>
-        <b>Проектор</b><span>Экран 3 метра, HDMI, затемняющие шторы на окнах</span>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><path d="M8.5 20V9.5a3.5 3.5 0 0 1 7 0V20z"/><circle cx="5" cy="8.5" r="1"/><circle cx="5" cy="13.5" r="1"/><circle cx="19" cy="8.5" r="1"/><circle cx="19" cy="13.5" r="1"/></svg></i>
-        <b>Гримерная</b><span>Шесть мест с зеркалами и подсветкой, отдельная комната</span>
-      </div>
-      <div class="bn bn-with-note">
-        <i><svg viewBox="0 0 24 24"><path d="M6.5 11V6.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2V11"/><rect x="4.5" y="11" width="15" height="4" rx="1"/><path d="M7 15v4.5M17 15v4.5"/></svg></i>
-        <b>Мебель</b><span>50 стульев, фуршетные и коктейльные столы</span>
-        <small class="bn-note">Дополнительно доступны 5 круглых банкетных столов по 2 500 ₽ за каждый.</small>
-      </div>
-      <div class="bn bn-wide">
-        <h3 class="h3">Пять часов в будний день</h3>
-        <p>С понедельника по четверг аренда стоит 30 000 ₽. Вместе с обязательным клинингом за 3 000 ₽ получится 33 000 ₽.</p>
-        <a class="btn btn-gh" href="#price" style="align-self:flex-start">Посмотреть цены</a>
-      </div>
-      <div class="bn bn-with-note">
-        <i><svg viewBox="0 0 24 24"><path d="M5 4.5h14l-7 8z"/><path d="M12 12.5V19M8.5 19h7"/></svg></i>
-        <b>Барная стойка</b><span>Холодильник, кулер, микроволновка<br>Кофемашина и термопот*</span>
-        <small class="bn-note">*можно приобрести за дополнительный бюджет</small>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></i>
-        <b>Администратор</b><span>На связи весь ваш блок: включит свет, покажет, поможет</span>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><path d="M3.2 9.2a13 13 0 0 1 17.6 0"/><path d="M6.6 12.8a8.2 8.2 0 0 1 10.8 0"/><path d="M9.9 16.3a3.6 3.6 0 0 1 4.2 0"/><circle cx="12" cy="19.4" r=".9"/></svg></i>
-        <b>Wi-Fi</b><span>Отдельный канал, тянет трансляцию и Zoom</span>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><path d="M12 9.5V8a2 2 0 1 1 2-2"/><path d="M12 9.5 4 15.8a.8.8 0 0 0 .5 1.4h15a.8.8 0 0 0 .5-1.4L12 9.5z"/></svg></i>
-        <b>Гардероб</b><span>Вешалки и зона у входа, отдельно от зала</span>
-      </div>
-      <div class="bn">
-        <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 2"/></svg></i>
-        <b>Круглосуточно</b><span>Ограничений по шуму нет, здание нежилое — можно снять на всю ночь</span>
-      </div>
-    </div>
+    <dl>
+      <div><dt>Звук и свет</dt><dd>Колонки, микшер, два радиомикрофона, дискошары и светомузыка. Музыку можно оставить на всю ночь.</dd></div>
+      <div><dt>Презентации</dt><dd>Проектор, экран 3 метра, HDMI, Wi-Fi и шторы для затемнения.</dd></div>
+      <div><dt>Мебель</dt><dd>50 стульев, фуршетные и коктейльные столы. Для тренинга можно освободить зал и разместить до 40 участников.</dd></div>
+      <div><dt>Барная стойка</dt><dd>Холодильник, кулер и микроволновка. Кофемашина и термопот доступны за доплату.</dd></div>
+      <div><dt>Для гостей</dt><dd>Гардероб при входе, отдельная гримёрная с шестью зеркалами и два санузла.</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ═══════════ КЕЙТЕРИНГ ═══════════ -->
 <section id="catering">
   <div class="wrap">
-    <div class="cat-head">
-      <h2 class="h2">Кейтеринг</h2>
-    </div>
-    <div class="cat">
-      <div class="cat-collage">
-        <figure class="cat-a"><img src="assets/opt/cater-buffet.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Фуршетный стол: канапе, закуски и цветы"></figure>
-        <figure class="cat-b"><img src="assets/opt/cater-stand.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Мини-бургеры и десерты на деревянной стойке"></figure>
-        <figure class="cat-c"><img src="assets/opt/cater-bites.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Закуски в сервировочных ложках"></figure>
-        <figure class="cat-d"><img src="assets/opt/cater-tables.jpg" width="1274" height="1600" loading="lazy" decoding="async" alt="Банкетные столы с чёрной скатертью, белой посудой и бокалами"></figure>
-      </div>
-      <aside class="cat-card">
-        <h3 class="h3">От кофе-брейка до банкета</h3>
-        <p class="lead">Не ищите поставщика отдельно — организуем питание под ключ. Горячее, закуски, напитки, посуда и сервировка под бюджет и формат.</p>
-        <ul>
-          <li>фуршет для корпоратива</li>
-          <li>кофе-брейк для обучения</li>
-          <li>банкетное меню для свадьбы</li>
-          <li>лёгкие сеты для съёмок и встреч</li>
-        </ul>
+    <div class="catering-intro">
+      <img src="assets/opt/winter-buffet.webp" alt="Фуршет с закусками на чёрной скатерти у окон" loading="lazy" width="960" height="1280">
+      <div>
+        <h2 class="h2">Кейтеринг</h2>
+        <p>Организуем кофе-брейк между выступлениями, фуршет у бара или ужин с горячими блюдами. Подберём меню, посуду и сервировку под число гостей и ваш бюджет.</p>
+        <p>Питание рассчитывается отдельно. Свою еду, напитки и работу стороннего кейтеринга согласуйте с менеджером.</p>
         <a class="btn btn-p" href="#contact" data-request="Подбор меню">Подобрать меню</a>
-      </aside>
+      </div>
+    </div>
+    <div class="seating" id="seating">
+      <div>
+        <h3 class="h2">Как расставить столы</h3>
+        <p>За длинным столом гости сидят вместе. Круглые столы удобны, если вы хотите рассадить гостей по компаниям.</p>
+        <p>Для банкета на площадке есть пять круглых столов по 2 500 ₽ за каждый. Их можно добавить в смету.</p>
+        <a class="textlink" href="#price" data-tables>Рассчитать аренду и столы</a>
+      </div>
+      <figure id="round-tables">
+        <div class="tour-player">
+          <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/opt/round-tables.webp" aria-label="Круглые столы">
+            <source src="/assets/opt/round-tables.mp4" type="video/mp4">
+            <a href="/assets/opt/round-tables.mp4">Открыть видео</a>
+          </video>
+          <button type="button" class="tour-play" aria-label="Смотреть видео «Круглые столы»" hidden>
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+          </button>
+        </div>
+        <figcaption>Круглые столы<span>0:08</span></figcaption>
+      </figure>
+      <figure id="long-table">
+        <div class="tour-player">
+          <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/opt/long-table.webp" aria-label="Общий стол">
+            <source src="/assets/opt/long-table.mp4" type="video/mp4">
+            <a href="/assets/opt/long-table.mp4">Открыть видео</a>
+          </video>
+          <button type="button" class="tour-play" aria-label="Смотреть видео «Общий стол»" hidden>
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+          </button>
+        </div>
+        <figcaption>Общий стол<span>0:05</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ ПРОСТРАНСТВО ═══════════ -->
 <section id="space">
   <div class="wrap">
     <div class="space-head">
     <div class="sh">
-      <h2 class="h2">Фотографии лофта</h2>
-      <p class="lead">Посмотрите, как меняется зал с разной рассадкой, от свадебного ужина до конференции.</p>
+      <h2 class="h2">Лофт в деталях</h2>
+
     </div>
     <div class="gal-tools">
       <button type="button" class="gal-btn gal-prev" aria-label="Предыдущие фото" onclick="galGo(-1)">‹</button>
@@ -518,10 +556,12 @@
     </div>
     <div class="gal" tabindex="0" aria-label="Фотографии площадки, листайте вбок">
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 85vw, 420px" srcset="assets/opt/ev-02-640.webp 640w, assets/opt/ev-02-1024.webp 1024w, assets/opt/ev-02-1600.webp 1600w"><img src="assets/opt/ev-02-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Зал лофта днём: дневной свет из арочных окон, кирпич и гирлянды"></picture><figcaption>Основной зал днём · 150 м²</figcaption></figure>
-      <figure><picture>
+      <figure data-full="/assets/opt/dinner-wide.webp"><picture>
           <source type="image/webp" sizes="(max-width:900px) 85vw, 440px" srcset="/assets/opt/wedding-dinner-640.webp 640w, /assets/opt/wedding-dinner-1024.webp 1024w">
           <img src="/assets/opt/wedding-dinner-1024.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Свадебный ужин за длинным столом у арочных окон">
         </picture><figcaption>Свадебный ужин</figcaption></figure>
+      <figure><img src="assets/opt/winter-dinner.webp" width="960" height="1280" alt="Банкет с ёлкой и круглыми столами" loading="lazy"><figcaption>Новогодний корпоратив</figcaption></figure>
+      <figure><img src="assets/opt/practices-960.webp" width="960" height="1280" alt="Коврики в открытом зале перед занятиями" loading="lazy"><figcaption>Практики и тренинги</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/loft-02-640.webp 640w, assets/opt/loft-02-1024.webp 1024w, assets/opt/loft-02-1600.webp 1600w"><img src="assets/opt/loft-02-1024.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Зона отдыха у окон: кожаные диваны и белая циклорамная стена"></picture><figcaption>Зона отдыха</figcaption></figure>
       <figure><picture>
           <source type="image/webp" sizes="(max-width:900px) 85vw, 440px" srcset="/assets/opt/champagne-640.webp 640w, /assets/opt/champagne-853.webp 853w">
@@ -599,12 +639,12 @@
     <div class="plan-head">
       <div class="sh">
         <h2 class="h2">План и размеры зала</h2>
-        <p class="lead">Обмерный план без изменения пропорций и размеров. На нём видны основной зал, дополнительное помещение, отдельная зона, санузлы и две металлические колонны.</p>
+        <p class="lead">Для расстановки столов, сцены и декора на плане отмечены проёмы, колонны и точные размеры стен.</p>
       </div>
       <dl class="plan-facts">
         <div><dt>172,4 м²</dt><dd>общая площадь</dd></div>
-        <div><dt>150,0 м²</dt><dd>основной зал</dd></div>
-        <div><dt>22,4 м²</dt><dd>доп. помещение</dd></div>
+        <div><dt>150 м²</dt><dd>основной зал</dd></div>
+        <div><dt>22,4 м²</dt><dd>дополнительная площадь</dd></div>
       </dl>
     </div>
     <figure class="plan-card">
@@ -624,11 +664,11 @@
   <div class="wrap feat">
     <div class="feat-img"><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-01-640.webp 640w, assets/opt/ev-01-1024.webp 1024w, assets/opt/ev-01-1600.webp 1600w"><img src="assets/opt/ev-01-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Гримерная: шесть мест с зеркалами и лампами"></picture></div>
     <div>
-      <h2 class="h2" style="margin:14px 0 16px">Отдельная гримерная на шесть мест</h2>
-      <p class="lead">Не угол за ширмой, а закрытая комната с зеркалами, светом и розетками у каждого места.</p>
+      <h2 class="h2" style="margin:14px 0 16px">Гримёрная на шесть мест</h2>
+      <p class="lead">У каждого места есть зеркало с подсветкой и розетка. Дверь в зал закрывается, поэтому собираться можно и после прихода гостей.</p>
       <ul>
         <li>Невеста и подружки собираются, пока в зале идёт монтаж</li>
-        <li>Визажист и стилист работают при нормальном свете</li>
+        <li>Визажист и стилист могут работать одновременно</li>
         <li>Спикеры и артисты готовятся, не пересекаясь с гостями</li>
       </ul>
       <a class="btn btn-p" href="#contact" data-request="Просмотр зала">Посмотреть вживую</a>
@@ -637,7 +677,7 @@
 </section>
 
 <!-- ═══════════ ОТЗЫВЫ ═══════════ -->
-<section>
+<section class="guest-notes">
   <div class="wrap">
     <div class="sh">
       <h2 class="h2">Отзывы гостей</h2>
@@ -645,25 +685,21 @@
     </div>
     <div class="rev">
       <article>
-        <div class="st">★★★★★</div>
         <blockquote>«Чистый, светлый, довольно просторный. Отмечали в ноябре корпоратив на 56 человек — всем хватило места».</blockquote>
         <cite>Корпоратив · 56 гостей</cite>
         <a href="https://yandex.ru/maps/org/41831610758/reviews?reviews%5BpublicId%5D=19v2dh8dqt2p18c2d2fey8yh18" target="_blank" rel="noopener nofollow">Отзыв на Яндекс.Картах</a>
       </article>
       <article>
-        <div class="st">★★★★★</div>
         <blockquote>«Проводили здесь выпускной — остались очень довольны! Замечательный, просторный банкетный зал. Отдельное спасибо сотрудникам: всё организовали чётко».</blockquote>
         <cite>Выпускной</cite>
         <a href="https://yandex.ru/maps/org/41831610758/reviews?reviews%5BpublicId%5D=utawvm30yqwaeamvy0e4026r10" target="_blank" rel="noopener nofollow">Отзыв на Яндекс.Картах</a>
       </article>
       <article>
-        <div class="st">★★★★★</div>
         <blockquote>«Уютно, оформлено со вкусом (что редкость). Администратор на мероприятии чётко всё сопровождает, учитывает все пожелания».</blockquote>
         <cite>Частное мероприятие</cite>
         <a href="https://yandex.ru/maps/org/41831610758/reviews/" target="_blank" rel="noopener nofollow">Отзывы на Яндекс.Картах</a>
       </article>
       <article>
-        <div class="st">★★★★★</div>
         <blockquote>«Замечательный лофт! Очень стильный и уютный. Всё необходимое есть, приятный владелец, атмосфера классная. Рекомендую».</blockquote>
         <cite>День рождения</cite>
         <a href="https://yandex.ru/maps/org/41831610758/reviews?reviews%5BpublicId%5D=fqwp6a39p2wd9tfnc729j9mdg4" target="_blank" rel="noopener nofollow">Отзыв на Яндекс.Картах</a>
@@ -726,7 +762,7 @@
 <!-- ═══════════ ПРИЗЫВ ═══════════ -->
 <section class="cta">
   <div class="wrap">
-    <h2 class="h2">Хотите посмотреть зал?</h2>
+    <h2 class="h2">Приезжайте на просмотр</h2>
     <p>Показываем лофт ежедневно с 10:00 до 22:00 по договорённости.</p>
     <div class="hero-act">
       <a class="btn btn-gh" href="#contact" data-request="Просмотр зала">Записаться на просмотр</a>
@@ -820,7 +856,7 @@
   <button class="lb-x" onclick="lbClose()" aria-label="Закрыть">×</button>
   <div class="lb-s">
     <button class="lb-btn lb-prev" onclick="lbGo(-1)" aria-label="Предыдущее фото">‹</button>
-    <img id="lb-img" src="" alt="">
+    <img id="lb-img" alt="">
     <button class="lb-btn lb-next" onclick="lbGo(1)" aria-label="Следующее фото">›</button>
   </div>
   <div class="lb-cap"><b id="lb-cap"></b> <span id="lb-num"></span></div>
@@ -896,7 +932,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
 </a>
 
-<script src="/assets/js/shared.js?v=20261231-2" defer></script>
-<script src="assets/js/site.js?v=20261231-2" defer></script>
+<script src="/assets/js/shared.js?v=20261231-3" defer></script>
+<script src="assets/js/site.js?v=20261231-3" defer></script>
 </body>
 </html>

@@ -3,10 +3,7 @@
  * Приём заявок с сайта и отправка на почту.
  * Работает на любом хостинге с PHP 7.4+ (Timeweb, Beget, REG.RU и др.).
  *
- * Почта выбрана вместо мессенджеров сознательно: 152-ФЗ требует хранить
- * персональные данные россиян в базах на территории РФ, а ящик на
- * yandex.ru данные из страны не выводит.
- *
+ * Текст заявки передаётся в почтовый ящик из конфигурации.
  * Настройка: скопируйте config.sample.php в config.php и заполните.
  */
 
@@ -75,7 +72,9 @@ if (is_file($lock) && (time() - filemtime($lock)) < 20) {
 date_default_timezone_set('Europe/Moscow');
 $esc = static fn($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
-$subject = 'Заявка с сайта SOLDOUT' . ($name !== '' ? ': ' . $name : '');
+// Данные клиента остаются в теле письма, даже если на телефоне включён предпросмотр темы.
+$test = preg_match('/^ТЕСТ SOQA([0-9]{2})$/u', $name, $match) && $digits === '70000000000';
+$subject = ($test ? '[SOQA' . $match[1] . '] ТЕСТ ' : '') . 'Заявка с сайта SOLDOUT';
 $html = '<html><body style="font-family:Arial,sans-serif;font-size:15px;color:#12161a">'
       . '<h2 style="margin:0 0 16px">Заявка с сайта SOLDOUT</h2>'
       . '<table cellpadding="6" style="border-collapse:collapse">'
@@ -132,6 +131,7 @@ function smtpSend(array $c, string $to, string $from, string $subject, string $h
     $headers = "From: SOLDOUT <$from>\r\n"
              . "To: <$to>\r\n"
              . 'Subject: =?UTF-8?B?' . base64_encode($subject) . "?=\r\n"
+             . "X-Soldout-Form: lead-v1\r\n"
              . "MIME-Version: 1.0\r\n"
              . "Content-Type: text/html; charset=UTF-8\r\n"
              . "Content-Transfer-Encoding: base64\r\n\r\n";
@@ -150,6 +150,7 @@ if (empty($cfg['use_php_mail'])) {
 if (!$sent) {
     $headers = "From: SOLDOUT <$from>\r\n"
              . "Reply-To: $from\r\n"
+             . "X-Soldout-Form: lead-v1\r\n"
              . "MIME-Version: 1.0\r\n"
              . "Content-Type: text/html; charset=UTF-8\r\n";
     $sent = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers);
