@@ -284,9 +284,7 @@ section{padding-block:clamp(64px,8vw,120px)}
 .info>div{border-top:1px solid var(--ink-12);padding:17px 0}
 .info .lbl{display:block;margin-bottom:6px}
 .info p,.info a{font-size:1.05rem}
-.map{border-radius:var(--r);overflow:hidden;margin-top:24px;border:1px solid var(--ink-12);
-  filter:grayscale(1) contrast(1.03);transition:filter .5s}
-.map:hover{filter:none}
+.map{border-radius:var(--r);overflow:hidden;margin-top:24px;border:1px solid var(--ink-12)}
 .map iframe{width:100%;height:280px;border:0;display:block}
 .map-permission{min-height:280px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;
   justify-content:center;gap:18px;background:var(--white)}
@@ -738,3 +736,39 @@ img[src$="winter-dinner.webp"]{filter:brightness(1.07) contrast(1.04);object-pos
   .hero .h1{max-width:100%}
   #formats .event-links a{min-height:78px}
 }
+
+/* Бронирование в контексте выбранного события */
+html:has(#booking-popup[open]){overflow:hidden}
+#booking-popup{
+  position:fixed;inset:0;margin:auto;width:min(530px,calc(100% - 24px));
+  max-width:100%;max-height:96vh;max-height:96dvh;border:0;border-radius:var(--r);
+  color:var(--ink);background:var(--white);overflow:visible
+}
+#booking-popup::backdrop{background:rgba(0,8,13,.64)}
+.popup-inner{position:relative;padding:32px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+.popup-inner>.md-x{position:absolute;top:18px;right:18px;width:44px;height:44px}
+#booking-popup #contact{position:static}
+#booking-popup #request-title{font-size:clamp(1.65rem,4.6vw,2.25rem);padding-right:54px;margin-bottom:18px}
+#booking-popup #contact>p{font-size:1rem;color:var(--ink-60);line-height:1.4}
+#booking-popup .form{margin-top:8px;gap:12px}
+#booking-popup .form label{gap:5px}
+#booking-popup #contact .form input:not([type=checkbox]){padding:10px 12px;font-size:16px}
+#booking-popup .calendar-link{font-size:1rem}
+#booking-popup .contact-messengers{margin-top:12px}
+#booking-popup .sent{padding:18px 0;color:var(--slate-d)}
+#contact:has(.sent) :is(#booking-note,.calendar-link){display:none}
+#booking-popup:has(#cal.open) .popup-inner{visibility:hidden}
+@media(max-width:560px){
+  .popup-inner{padding:24px 16px 18px}
+  .popup-inner>.md-x{right:12px;top:14px}
+  #booking-popup #request-title{margin-bottom:14px}
+  #booking-popup #contact>p,#booking-popup .calendar-link{font-size:.94rem}
+}
+.plan-hint:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:6px 10px;background:var(--bone-l);color:var(--slate-d);border-bottom:1px solid var(--grey);
+  font-size:.95rem;text-align:center;line-height:1.25}
+.plan-hint button{width:44px;height:44px;flex:none;cursor:pointer;border:1px solid var(--grey);
+  border-radius:50%;font:inherit;font-size:1.45rem;color:inherit;background:transparent}
+.plan-hint button:disabled{opacity:.45;cursor:default}
+#address .map iframe{height:clamp(320px,44vh,430px)}
+.map iframe+.map-permission{min-height:0;padding:4px 16px;background:white}

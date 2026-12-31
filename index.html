@@ -300,7 +300,7 @@
      после этого не перезапрашивает их даже при перезагрузке. Сменить номер версии —
      единственный способ отдать посетителю новый файл. Правится при каждом
      изменении site.css / site.js. -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261231-3">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231-5">
 </head>
 <body class="home">
 
@@ -371,7 +371,7 @@
       <h2 class="h2">Ваше событие</h2>
       <ul class="event-links">
         <li><a href="/loft-dlya-svadby" data-img="flowers" data-alt="Стол с цветами для свадебного ужина"><span>Свадьба<small>Банкет до 50 гостей</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
-        <li><a href="/loft-na-den-rozhdeniya" data-img="hall-01-1024" data-alt="Дискошары и конфетти на вечеринке"><span>День рождения<small>Можно танцевать всю ночь</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="/loft-na-den-rozhdeniya" data-img="champagne-853" data-alt="Пирамида бокалов на вечернем фуршете"><span>День рождения<small>Можно танцевать всю ночь</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
         <li><a href="/loft-dlya-korporativa" data-img="winter-dinner" data-alt="Сервировка зала для новогоднего корпоратива"><span>Корпоратив<small>Фуршет до 100 гостей</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
         <li><a href="/zal-dlya-konferencii" data-img="ev-03-1024" data-alt="Зал с рядами стульев перед экраном"><span>Конференция<small>До 80 слушателей, экран 3 м</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
         <li><a href="/loft-dlya-semok" data-img="loft-02-1024" data-alt="Свет из арочных окон у диванов"><span>Фото- и видеосъёмки<small>Дневной свет, гримёрная на шесть мест</small></span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
@@ -413,7 +413,7 @@
           </div>
         </div>
         <div class="cost-row">
-          <label for="tables">Круглые столы<small>По 2 500 ₽, до 5 шт.</small></label>
+          <label for="tables">Круглые столы<small>10–12 мест, 2 500 ₽ за стол. До 5 шт.</small></label>
           <div class="stepper">
             <button type="button" aria-label="Убрать стол" disabled>−</button>
             <output id="tables" data-cost="2500" data-max="5">0</output>
@@ -456,7 +456,7 @@
       <p class="terms">Банкет до 50 гостей. Питание, алкоголь, декор и работа со своими подрядчиками оплачиваются отдельно. Условия согласуем до бронирования.</p>
     </div>
     <div id="contact">
-      <h2 class="h2">Проверить дату</h2>
+      <h2 class="h2" id="request-title">Проверить дату</h2>
       <p>На связи с 10:00 до 22:00 по Москве. <span id="booking-note">Предоплата 10% входит в итоговую сумму.</span></p>
       <a class="calendar-link" href="#request" data-cal>Посмотреть календарь занятости</a>
       <form hidden class="form" id="request" method="post" action="api/lead.php">
@@ -487,9 +487,9 @@
       <a href="#plan" class="textlink">План зала и размеры</a>
     </div>
     <dl>
-      <div><dt>Звук и свет</dt><dd>Колонки, микшер, два радиомикрофона, дискошары и светомузыка. Музыку можно оставить на всю ночь.</dd></div>
+      <div><dt>Звук и свет</dt><dd>Колонки, микшер, два радиомикрофона и светомузыка. Музыку можно оставить на всю ночь.</dd></div>
       <div><dt>Презентации</dt><dd>Проектор, экран 3 метра, HDMI, Wi-Fi и шторы для затемнения.</dd></div>
-      <div><dt>Мебель</dt><dd>50 стульев, фуршетные и коктейльные столы. Для тренинга можно освободить зал и разместить до 40 участников.</dd></div>
+      <div><dt>Мебель</dt><dd>В аренду входят 50 стульев, фуршетные и коктейльные столы. Для банкета можно арендовать 5 круглых столов на 10–12 человек каждый по 2 500 ₽ за стол. Для тренинга можно освободить зал и разместить до 40 участников.</dd></div>
       <div><dt>Барная стойка</dt><dd>Холодильник, кулер и микроволновка. Кофемашина и термопот доступны за доплату.</dd></div>
       <div><dt>Для гостей</dt><dd>Гардероб при входе, отдельная гримёрная с шестью зеркалами и два санузла.</dd></div>
     </dl>
@@ -511,7 +511,7 @@
       <div>
         <h3 class="h2">Как расставить столы</h3>
         <p>За длинным столом гости сидят вместе. Круглые столы удобны, если вы хотите рассадить гостей по компаниям.</p>
-        <p>Для банкета на площадке есть пять круглых столов по 2 500 ₽ за каждый. Их можно добавить в смету.</p>
+        <p>Для банкета до 50 гостей можно арендовать до 5 круглых столов. За каждым помещаются 10–12 человек. Аренда одного стола — 2 500 ₽.</p>
         <a class="textlink" href="#price" data-tables>Рассчитать аренду и столы</a>
       </div>
       <figure id="round-tables">
@@ -574,7 +574,7 @@
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/loft-04-640.webp 640w, assets/opt/loft-04-1024.webp 1024w, assets/opt/loft-04-1600.webp 1600w"><img src="assets/opt/loft-04-1024.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Кирпичная стена с высоким окном и люстрой"></picture><figcaption>Кирпич и свет</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-03-640.webp 640w, assets/opt/ev-03-1024.webp 1024w, assets/opt/ev-03-1600.webp 1600w"><img src="assets/opt/ev-03-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Театральная рассадка: ряды стульев перед экраном"></picture><figcaption>Театр · до 80</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/loft-05-640.webp 640w, assets/opt/loft-05-1024.webp 1024w, assets/opt/loft-05-1600.webp 1600w"><img src="assets/opt/loft-05-1024.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Экран и звуковое оборудование для конференции"></picture><figcaption>Экран 3 м и звук</figcaption></figure>
-      <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/hall-01-640.webp 640w, assets/opt/hall-01-1024.webp 1024w, assets/opt/hall-01-1600.webp 1600w"><img src="assets/opt/hall-01-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Вечеринка в лофте: диско-шары и конфетти"></picture><figcaption>Вечеринка</figcaption></figure>
+      <figure><img src="/assets/opt/flowers.webp" width="1440" height="960" loading="lazy" alt="Длинный стол с цветами вдоль высоких окон"><figcaption>Ужин у окон</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/loft-03-640.webp 640w, assets/opt/loft-03-1024.webp 1024w, assets/opt/loft-03-1600.webp 1600w"><img src="assets/opt/loft-03-1024.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Коктейльные столы у панельной стены"></picture><figcaption>Фуршетная зона</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-04-640.webp 640w, assets/opt/ev-04-1024.webp 1024w, assets/opt/ev-04-1600.webp 1600w"><img src="assets/opt/ev-04-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Входная зона лофта с гардеробом"></picture><figcaption>Вход · гардероб</figcaption></figure>
       <figure><picture><source type="image/webp" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/opt/ev-05-640.webp 640w, assets/opt/ev-05-1024.webp 1024w, assets/opt/ev-05-1600.webp 1600w"><img src="assets/opt/ev-05-1024.jpg" width="1680" height="1120" loading="lazy" decoding="async" alt="Санузлы лофта"></picture><figcaption>Два санузла</figcaption></figure>
@@ -648,7 +648,12 @@
       </dl>
     </div>
     <figure class="plan-card">
-      <div class="plan-scroll" tabindex="0" aria-label="План помещения. На телефоне схему можно прокручивать по горизонтали.">
+      <div class="plan-hint" hidden>
+        <button type="button" aria-label="Показать левую часть плана" aria-controls="floor-view">←</button>
+        <span>Листайте план влево и вправо</span>
+        <button type="button" aria-label="Показать правую часть плана" aria-controls="floor-view">→</button>
+      </div>
+      <div id="floor-view" class="plan-scroll" tabindex="0" aria-label="План помещения. На телефоне схему можно прокручивать по горизонтали.">
         <img src="assets/brand/floor-plan.svg?v=20260922-2" width="1280" height="984" loading="lazy" decoding="async" alt="План лофта SOLDOUT общей площадью 172,4 м² с основным залом 150 м², дополнительным помещением, гримерной и двумя санузлами">
       </div>
       <figcaption>
@@ -733,7 +738,7 @@
       </details>
       <details name="faq">
         <summary>Сколько человек реально помещается?</summary>
-        <div class="a">До 100 гостей на фуршете, до 80 на лекции и до 50 на банкете. В аренду входят 50 стульев. Дополнительные стулья предоставляются по запросу. Есть пять круглых банкетных столов по 2 500 ₽ за каждый.</div>
+        <div class="a">До 100 гостей на фуршете, до 80 на лекции и до 50 на банкете. В аренду входят 50 стульев. Дополнительные стулья предоставляются по запросу. Можно арендовать 5 круглых столов на 10–12 человек каждый по 2 500 ₽ за стол.</div>
       </details>
       <details name="faq">
         <summary>Есть ли парковка?</summary>
@@ -798,9 +803,9 @@
         </div>
         <div class="map" id="venue-map">
           <div class="map-permission">
-            <p><strong>Карта Малой Семёновской, 5, стр. 10</strong><br>
+            <p><strong>SOLDOUT на карте</strong><br>
               Виджет загрузится с сервиса Яндекс Карты и получит технические данные о визите.</p>
-            <button class="btn btn-o btn-sm" type="button" id="map-load">Показать карту</button>
+            <button class="btn btn-o btn-sm" type="button" id="map-load">Показать лофт на карте</button>
             <a class="venue-link" href="https://yandex.ru/maps/org/41831610758" target="_blank" rel="noopener">SOLDOUT на Яндекс Картах</a>
           </div>
         </div>
@@ -933,6 +938,7 @@
 </a>
 
 <script src="/assets/js/shared.js?v=20261231-3" defer></script>
-<script src="assets/js/site.js?v=20261231-3" defer></script>
+<script src="assets/js/site.js?v=20261231-5" defer></script>
+<script src="/assets/js/booking.js?v=20261231-5" defer></script>
 </body>
 </html>

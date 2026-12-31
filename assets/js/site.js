@@ -194,13 +194,6 @@ document.querySelector('.short-link').addEventListener('click', () => {
   rates.querySelector('[value="short"]').checked = true;
   updateQuote(true);
 });
-document.querySelectorAll('a[href="#contact"]').forEach(link => {
-  link.addEventListener('click', () => {
-    if (link.classList.contains('to-request')) includeEstimate = true;
-    showRequest(link.dataset.request || '');
-  });
-});
-
 /* Примеры со страниц мероприятий. При переходе цены считает тот же калькулятор. */
 function openExample(){
   const examples = {
@@ -416,6 +409,7 @@ let calTrigger;
 function calOpen(e){
   calTrigger = e?.currentTarget || document.activeElement;
   if (e) e.preventDefault();
+  if (document.querySelector('#booking-popup[open]')) document.getElementById('booking-popup').append(calEl);
   calEl.classList.add('open');
   calendarMonths();
   enlarged = false;
@@ -428,11 +422,12 @@ function calOpen(e){
 function calClose(){
   removeEventListener('keydown', keepCalFocus);
   calEl.classList.remove('open');
+  if (calEl.closest('dialog')) document.body.append(calEl);
   calTrigger?.focus({preventScroll:true});
   document.body.style.overflow = '';
 }
 calEl.addEventListener('click', e => { if (e.target === calEl) calClose(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && calEl.classList.contains('open')) calClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && calEl.classList.contains('open')) {e.preventDefault();calClose();} });
 document.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', calOpen));
 
 /* Карта Яндекса не получает данные до явного нажатия посетителя. */
@@ -440,11 +435,13 @@ document.getElementById('map-load')?.addEventListener('click', () => {
   const map = document.getElementById('venue-map');
   if (!map || map.querySelector('iframe')) return;
   const frame = document.createElement('iframe');
-  frame.title = 'Карта: Малая Семёновская 5, строение 10';
+  frame.title = 'SOLDOUT на Яндекс Картах, Малая Семёновская, 5, строение 10';
   frame.loading = 'lazy';
   frame.allowFullscreen = true;
-  frame.src = 'https://yandex.ru/map-widget/v1/?text=Москва%2C%20Малая%20Семёновская%205%20стр%2010&z=16';
-  map.replaceChildren(frame);
+  frame.src = 'https://yandex.ru/map-widget/v1/?ol=biz&oid=41831610758&z=17';
+  map.querySelector(".map-permission p").remove();
+  document.getElementById("map-load").remove();
+  map.prepend(frame);
   window.trackGoal?.('map_open');
 });
 
@@ -486,144 +483,23 @@ function trapFocus(box){
   addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 
-/* ── форма заявки: маска, проверка, состояния ─────────────────── */
-const LEAD_URL = 'api/lead.php';
 
-function campaignSource(){
-  if (!window.soldoutAnalyticsReady) return '';
-  const params = new URLSearchParams(location.search);
-  return ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
-    .filter(key => params.get(key))
-    .map(key => key + '=' + params.get(key).slice(0, 80))
-    .join(' / ');
+const planView = document.getElementById('floor-view');
+const hint = document.querySelector('.plan-hint');
+const [leftPlan,rightPlan] = hint.querySelectorAll('button');
+function planState(){
+  const remaining = planView.scrollWidth - planView.clientWidth;
+  hint.hidden = remaining < 2;
+  leftPlan.disabled = planView.scrollLeft <= 1;
+  rightPlan.disabled = planView.scrollLeft >= remaining - 1;
 }
-
-(function(){
-  const form = document.querySelector('.form');
-  if (!form) return;
-  form.hidden = false;
-  const tel  = form.querySelector('input[name="phone"]');
-  const name = form.querySelector('input[name="name"]');
-  const btn  = form.querySelector('button[type="submit"]');
-  form.addEventListener('input', () => window.trackGoal?.('lead_start'), {once:true});
-  const ok   = form.querySelector('input[type="checkbox"]');
-  const consent = form.querySelector('.cons');
-  const consentErr = form.querySelector('.consent-error');
-
-  /* сообщения об ошибке рядом с полем */
-  const errBox = (input) => {
-    let e = input.parentElement.querySelector('.err');
-    if (!e) {
-      e = document.createElement('span');
-      e.className = 'err';
-      input.parentElement.appendChild(e);
-    }
-    return e;
-  };
-  const setErr = (input, text) => {
-    errBox(input).textContent = text;
-    input.setAttribute('aria-invalid', text ? 'true' : 'false');
-  };
-
-  /* +7 (999) 123-45-67 */
-  const mask = (v) => {
-    let d = v.replace(/\D/g, '');
-    if (d.startsWith('8')) d = '7' + d.slice(1);
-    if (!d.startsWith('7')) d = '7' + d;
-    d = d.slice(0, 11);
-    let out = '+7';
-    if (d.length > 1) out += ` (${d.slice(1, 4)}`;
-    if (d.length >= 5) out += `) ${d.slice(4, 7)}`;
-    if (d.length >= 8) out += `-${d.slice(7, 9)}`;
-    if (d.length >= 10) out += `-${d.slice(9, 11)}`;
-    return out;
-  };
-  tel?.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 ('; });
-  tel?.addEventListener('input', () => {
-    const atEnd = tel.selectionStart === tel.value.length;
-    tel.value = mask(tel.value);
-    if (atEnd) tel.setSelectionRange(tel.value.length, tel.value.length);
-  });
-
-  const check = () => {
-    let good = true;
-    if (tel.value.replace(/\D/g, '').length !== 11) { setErr(tel, 'Введите номер полностью'); good = false; }
-    else setErr(tel, '');
-    if (ok && !ok.checked) {
-      consent?.setAttribute('aria-invalid', 'true');
-      if (consentErr) consentErr.textContent = 'Подтвердите согласие на обработку данных';
-      good = false;
-    } else {
-      consent?.removeAttribute('aria-invalid');
-      if (consentErr) consentErr.textContent = '';
-    }
-    return good;
-  };
-
-  ok?.addEventListener('change', () => {
-    if (ok.checked) {
-      consent?.removeAttribute('aria-invalid');
-      if (consentErr) consentErr.textContent = '';
-    }
-  });
-
-  form.removeAttribute('onsubmit');
-  form.setAttribute('novalidate', '');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!check()) {
-      const invalid = form.querySelector('input[aria-invalid="true"]') || (ok && !ok.checked ? ok : null);
-      invalid?.focus();
-      return;
-    }
-
-    const originalText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Отправляем…';
-
-    try {
-      const r = await fetch(LEAD_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name:  name.value.trim(),
-          phone: tel.value,
-          date: [requestedService, form.elements.date.value.trim()].filter(Boolean).join(' / '),
-          estimate: requestSummary.hidden ? '' : estimate,
-          campaign: campaignSource(),
-          company: form.querySelector('input[name="company"]')?.value || '',
-          consent: true,
-          consent_version: '2026-09-08',
-          consented_at: new Date().toISOString()
-        })
-      });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.ok) throw new Error(data.error || 'Не удалось отправить');
-
-      const done = document.createElement('p');
-      done.className = 'sent';
-      done.setAttribute('role', 'status');
-      done.textContent = 'Запрос получен. Менеджер свяжется с вами, чтобы уточнить детали.';
-      window.trackGoal?.('lead_success');
-      form.replaceChildren(done);
-      done.tabIndex = -1;
-      done.focus();
-    } catch (err) {
-      window.trackGoal?.('lead_error');
-      // заявка не должна теряться: показываем запасной путь связи
-      let box = form.querySelector('.fail');
-      if (!box) {
-        box = document.createElement('p');
-        box.className = 'fail';
-        box.setAttribute('role', 'alert');
-        btn.insertAdjacentElement('afterend', box);
-      }
-      box.innerHTML = 'Не получилось отправить. Повторите попытку или напишите на ' +
-        '<a href="mailto:soldout-loft@yandex.ru">soldout-loft@yandex.ru</a>, ' +
-        'позвоните <a href="tel:+79853624558">+7 985 362-45-58</a> ' +
-        'или в <a href="https://t.me/shipovegor" target="_blank" rel="noopener">Telegram</a>.';
-      btn.disabled = false;
-      btn.textContent = originalText;
-    }
-  });
-})();
+for (const [button,direction] of [[leftPlan,-1],[rightPlan,1]]) {
+  button.addEventListener('click', () => planView.scrollBy({
+    left:direction * planView.clientWidth * .82,
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  }));
+}
+planView.addEventListener('scroll',planState,{passive:true});
+window.addEventListener('resize',planState);
+planView.querySelector('img').addEventListener('load',planState);
+planState();

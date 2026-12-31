@@ -137,7 +137,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261231-3">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261231-5">
 <link rel="stylesheet" href="/assets/css/occasion.css?v=20261231-3">
 </head>
 <body class="occasion">
@@ -202,7 +202,7 @@
       <h3 class="h3">Гримёрная для сборов</h3>
       <p>Шесть мест с подсветкой и зеркалами находятся в отдельной комнате. Если планируете сборы до встречи гостей, учтите это время при выборе часов аренды.</p>
       <h3 class="h3">Рассадка и сервировка</h3>
-      <p>В зале 50 стульев. Можно арендовать от одного до пяти круглых столов по 2 500 ₽ за каждый. На плане зала отмечены обе колонны, чтобы заранее выбрать места для фотозоны и первого танца.</p>
+      <p>В зале 50 стульев. Можно арендовать до 5 круглых столов по 2 500 ₽ за каждый. За одним столом помещаются 10–12 человек. На плане зала отмечены обе колонны, чтобы заранее выбрать места для фотозоны и первого танца.</p>
       <h3 class="h3">Работа декоратора</h3>
       <p>Первые 30 минут монтажа бесплатны. Дополнительный технический час в субботу стоит 4 000 ₽. Обсудите с менеджером время демонтажа и условия для своего кейтеринга до бронирования.</p>
       <div class="occasion-links">
@@ -243,5 +243,28 @@
   </div>
 </footer>
 <script src="/assets/js/shared.js?v=20261231-3" defer></script>
+<template id="booking-template">
+    <div id="contact">
+      <h2 class="h2" id="request-title">Проверить дату</h2>
+      <p>На связи с 10:00 до 22:00 по Москве. <span id="booking-note">Предоплата 10% входит в итоговую сумму.</span></p>
+      <form hidden class="form" id="request" method="post" action="api/lead.php">
+        <div id="request-summary" hidden><p></p><a href="#price">Изменить расчёт</a></div>
+        <label><span id="request-label">Дата, формат и число гостей (необязательно)</span><input class="ym-disable-keys" name="date" maxlength="300" placeholder="14 марта, день рождения, 35 гостей"></label>
+        <label>Телефон<input class="ym-disable-keys" name="phone" type="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__"></label>
+        <label>Имя (необязательно)<input class="ym-disable-keys" name="name" autocomplete="given-name" maxlength="80"></label>
+        <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="cons"><input type="checkbox" required aria-describedby="consent-error">
+          <span>Даю <a href="/agreement" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
+        <p class="form-policy"><a href="/privacy" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+        <span class="err consent-error" id="consent-error" role="alert" aria-live="polite"></span>
+        <button class="btn btn-p" type="submit">Проверить дату и получить расчёт</button>
+      </form>
+      <div class="contact-messengers">
+        <a class="btn btn-o btn-sm" href="https://t.me/shipovegor" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-o btn-sm" href="tel:+79853624558">Позвонить</a>
+      </div>
+    </div>
+</template>
+<script src="/assets/js/booking.js?v=20261231-5" defer></script>
 </body>
 </html>
